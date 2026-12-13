@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="MATHZONE - Website pembelajaran matematika Universitas Nias, Kelompok 1–5.">
+  <title>Logika Matematika | MATHZONE</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>∑</text></svg>">
+</head>
+<body>
+<header class="site-header">
+  <div class="nav-wrap">
+    <a class="brand" href="index.html"><span class="brand-mark">M</span><span>MATH<span>ZONE</span><small>UNIVERSITAS NIAS</small></span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Buka menu" aria-expanded="false">☰</button>
+    <nav class="main-nav" id="mainNav">
+      <a href="index.html">Beranda</a>
+      <a href="index.html#materi">Materi</a>
+      <a href="index.html#tentang">Tentang</a>
+    </nav>
+  </div>
+</header><style>
+  .poster-box { margin: 24px 0 8px; text-align: center; }
+  .poster-box img {
+    max-width: 100%; height: auto; border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.25);
+    transition: transform .3s ease;
+  }
+  .poster-box img:hover { transform: scale(1.02); }
+  .poster-box figcaption { margin-top: 10px; font-size: 14px; opacity: .75; }
+
+  .video-wrap {
+    position: relative; width: 100%; padding-top: 56.25%;
+    border-radius: 16px; overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,.25); margin-top: 12px;
+  }
+  .video-wrap iframe {
+    position: absolute; inset: 0; width: 100%; height: 100%; border: 0;
+  }
+</style>
+<main>
+  <section class="topic-hero">
+    <div class="topic-hero-inner">
+      <a class="back-link" href="index.html">← Kembali ke halaman utama</a>
+      <span class="eyebrow">MATHZONE / MATERI 04</span>
+      <h1>Logika Matematika</h1>
+      <p>Mengenal pernyataan, operator logika, dan penalaran matematika.</p>
+    </div>
+    <div class="topic-mark">¬</div>
+  </section>
+  <div class="topic-layout section-wrap">
+    <aside class="topic-sidebar">
+      <span class="sidebar-label">NAVIGASI MATERI</span>
+      <a href="#pengantar">Pengantar</a><a href="#tujuan">Tujuan Pembelajaran</a>
+      <a href="#pembahasan">Materi Pembahasan</a>
+      <a href="#poster">Poster Materi</a>            <a href="#rumus">Rumus / Konsep</a>
+      <a href="#contoh">Contoh Soal</a><a href="#latihan">Latihan Soal</a><a href="#kesimpulan">Kesimpulan</a>
+    </aside>
+    <article class="lesson">
+      <div class="lesson-welcome" id="pengantar">
+        <span class="eyebrow dark-eyebrow">UNIVERSITAS NIAS • KELOMPOK 1–5</span>
+        <h2>Logika Matematika</h2>
+        <p>Logika matematika adalah cabang matematika yang mempelajari cara menyusun dan menilai pernyataan berdasarkan aturan penalaran yang benar. Logika membantu menentukan apakah suatu argumen dapat diterima secara sistematis.</p>
+      </div>
+      <section class="lesson-section" id="tujuan">
+        <span class="section-index">01</span><div><h2>Tujuan Pembelajaran</h2><ul>
+        <li>Membedakan kalimat biasa dan pernyataan logika.</li><li>Memahami nilai kebenaran suatu pernyataan.</li><li>Mengenali operator negasi, konjungsi, disjungsi, dan implikasi.</li><li>Menggunakan tabel kebenaran untuk memeriksa pernyataan majemuk.</li>        </ul></div>
+      </section>
+      <section class="lesson-section" id="pembahasan">
+        <span class="section-index">02</span><div><h2>Materi Pembahasan</h2>
+        <h3>A. Pernyataan dan Nilai Kebenaran</h3><p>Pernyataan adalah kalimat deklaratif yang dapat ditentukan bernilai benar atau salah, tetapi tidak keduanya sekaligus. Contoh: “2 adalah bilangan genap” bernilai benar. Pertanyaan dan perintah bukan pernyataan.</p><h3>B. Negasi</h3><p>Negasi adalah ingkaran dari suatu pernyataan. Jika p menyatakan “Hari ini hujan”, maka negasinya adalah “Hari ini tidak hujan”. Negasi membalik nilai kebenaran pernyataan.</p><h3>C. Konjungsi dan Disjungsi</h3><p>Konjungsi (p dan q) bernilai benar jika kedua pernyataan benar. Disjungsi (p atau q) dalam logika inklusif bernilai benar jika minimal satu pernyataan benar.</p><h3>D. Implikasi dan Biimplikasi</h3><p>Implikasi (jika p maka q) hanya bernilai salah ketika p benar dan q salah. Biimplikasi (p jika dan hanya jika q) bernilai benar ketika p dan q memiliki nilai kebenaran yang sama.</p><h3>E. Tabel Kebenaran</h3><p>Tabel kebenaran menampilkan semua kemungkinan nilai benar (B) dan salah (S) dari pernyataan-pernyataan sederhana, lalu menunjukkan nilai pernyataan majemuk untuk setiap kemungkinan.</p>        </div>
+      </section>
+
+            <section class="lesson-section" id="poster">
+        <span class="section-index">🖼️</span><div><h2>Poster Materi</h2>
+        <figure class="poster-box">
+          <img src="assets/img/poster04.png" alt="Poster Logika Matematika">
+          <figcaption>Poster Logika Matematika</figcaption>
+        </figure>
+        </div>
+      </section>
+      
+      
+      <section class="lesson-section" id="rumus">
+        <span class="section-index">03</span><div><h2>Rumus dan Konsep Penting</h2>
+                  <div class="formula-box"><strong>Negasi</strong><div class="formula-text">¬p</div><p>Dibaca “tidak p”.</p></div>
+                  <div class="formula-box"><strong>Konjungsi</strong><div class="formula-text">p ∧ q</div><p>Dibaca “p dan q”; benar jika p dan q keduanya benar.</p></div>
+                  <div class="formula-box"><strong>Disjungsi</strong><div class="formula-text">p ∨ q</div><p>Dibaca “p atau q”; salah hanya jika p dan q keduanya salah.</p></div>
+                  <div class="formula-box"><strong>Implikasi</strong><div class="formula-text">p → q</div><p>Dibaca “jika p maka q”; salah hanya saat p benar dan q salah.</p></div>
+                  <div class="formula-box"><strong>Biimplikasi</strong><div class="formula-text">p ↔ q</div><p>Dibaca “p jika dan hanya jika q”; benar jika nilai p dan q sama.</p></div>
+                </div>
+      </section>
+      <section class="lesson-section" id="contoh">
+        <span class="section-index">04</span><div><h2>Contoh Soal dan Penyelesaian</h2>
+                  <div class="worked-example">
+            <h3>Contoh 1</h3>
+            <p><strong>Soal:</strong> Misalkan p: “8 adalah bilangan genap” dan q: “8 lebih besar dari 5”. Tentukan nilai kebenaran p ∧ q.</p>
+            <p><strong>Langkah penyelesaian:</strong></p>
+            <ol><li>Periksa p: 8 adalah bilangan genap, jadi p bernilai Benar (B).</li><li>Periksa q: 8 lebih besar dari 5, jadi q bernilai Benar (B).</li><li>Konjungsi p ∧ q dibaca “p dan q”. Konjungsi benar hanya jika keduanya benar.</li></ol>
+            <div class="answer-box"><strong>Jawaban akhir:</strong> Jadi, p ∧ q = B ∧ B = Benar.</div>
+          </div>
+                  <div class="worked-example">
+            <h3>Contoh 2</h3>
+            <p><strong>Soal:</strong> Misalkan p bernilai Benar dan q bernilai Salah. Tentukan nilai p → q (implikasi).</p>
+            <p><strong>Langkah penyelesaian:</strong></p>
+            <ol><li>Ingat aturan implikasi: p → q hanya bernilai Salah ketika p Benar dan q Salah.</li><li>Diketahui p = B dan q = S.</li><li>Kondisi tersebut tepat merupakan satu-satunya keadaan yang membuat implikasi salah.</li></ol>
+            <div class="answer-box"><strong>Jawaban akhir:</strong> Jadi, p → q = B → S = Salah.</div>
+          </div>
+                  <div class="worked-example">
+            <h3>Contoh 3</h3>
+            <p><strong>Soal:</strong> Tentukan negasi dari pernyataan: “Semua mahasiswa hadir di kelas”.</p>
+            <p><strong>Langkah penyelesaian:</strong></p>
+            <ol><li>Negasi menyatakan bahwa pernyataan awal tidak benar.</li><li>Pernyataan awal menggunakan kata “semua”. Negasinya menyatakan bahwa terdapat setidaknya satu mahasiswa yang tidak hadir.</li></ol>
+            <div class="answer-box"><strong>Jawaban akhir:</strong> Jadi, negasinya adalah “Ada setidaknya satu mahasiswa yang tidak hadir di kelas”.</div>
+          </div>
+                </div>
+      </section>
+      <section class="lesson-section" id="latihan">
+        <span class="section-index">05</span><div><h2>Latihan Soal</h2><p>Kerjakan soal berikut untuk menguji pemahamanmu.</p>
+        <ol><li>Tentukan negasi dari: “10 adalah bilangan ganjil”.</li><li>Jika p benar dan q salah, tentukan nilai p ∧ q.</li><li>Jika p salah dan q salah, tentukan nilai p ∨ q.</li></ol>
+        <p class="small-note">Catatan: Tuliskan langkah penyelesaian agar proses berpikirmu dapat diperiksa.</p>
+        </div>
+      </section>
+      <section class="lesson-section" id="kesimpulan">
+        <span class="section-index">06</span><div><h2>Kesimpulan</h2><p>Logika matematika membantu menyusun penalaran secara teratur. Dengan memahami nilai kebenaran dan operator logika, kita dapat menganalisis argumen, membuat keputusan, serta memahami dasar logika dalam pemrograman dan rangkaian digital.</p></div>
+      </section>
+
+      <div class="lesson-bottom"><span>UNIVERSITAS NIAS • KELOMPOK 1–5</span><a href="index.html">Kembali ke MATHZONE ↑</a></div>
+    </article>
+  </div>
+</main>
+<section class="quiz">
+  <h2>Kuis Latihan</h2>
+      <div class="q">
+      <p><b>1.</b> Negasi dari &quot;Hari ini hujan&quot; adalah</p>
+              <label><input type="radio" name="q0" value="0"> Hari ini tidak hujan</label>
+              <label><input type="radio" name="q0" value="1"> Hari ini cerah</label>
+              <label><input type="radio" name="q0" value="2"> Besok hujan</label>
+              <label><input type="radio" name="q0" value="3"> Hari ini hujan lebat</label>
+          </div>
+      <div class="q">
+      <p><b>2.</b> Konjungsi (p ∧ q) bernilai benar jika</p>
+              <label><input type="radio" name="q1" value="0"> p benar atau q benar</label>
+              <label><input type="radio" name="q1" value="1"> p dan q keduanya benar</label>
+              <label><input type="radio" name="q1" value="2"> p salah dan q benar</label>
+              <label><input type="radio" name="q1" value="3"> p dan q keduanya salah</label>
+          </div>
+      <div class="q">
+      <p><b>3.</b> Implikasi (p → q) bernilai salah jika</p>
+              <label><input type="radio" name="q2" value="0"> p salah dan q benar</label>
+              <label><input type="radio" name="q2" value="1"> p dan q keduanya salah</label>
+              <label><input type="radio" name="q2" value="2"> p benar dan q salah</label>
+              <label><input type="radio" name="q2" value="3"> p dan q keduanya benar</label>
+          </div>
+    <button type="button" id="quizBtn">Cek Skor</button>
+  <p id="quizResult"></p>
+</section>
+
+<script>
+const answers = [0,1,2];
+document.getElementById('quizBtn').onclick = () => {
+  let score = 0;
+  answers.forEach((a, i) => {
+    const c = document.querySelector('input[name="q' + i + '"]:checked');
+    if (c && +c.value === a) score++;
+  });
+  document.getElementById('quizResult').textContent =
+    'Skor kamu: ' + score + ' dari ' + answers.length + ' (nilai ' + Math.round(score / answers.length * 100) + ')';
+};
+</script>
+
+<style>
+  .quiz { max-width: 900px; margin: 32px auto; padding: 24px; border-radius: 14px; background: #f5f5f7; }
+  .quiz .q { margin-bottom: 18px; }
+  .quiz label { display: block; padding: 6px 0; cursor: pointer; }
+  .quiz button { padding: 12px 20px; border: 0; border-radius: 10px; background: #111; color: #fff; font-weight: 600; cursor: pointer; }
+  #quizResult { margin-top: 14px; font-weight: 700; }
+</style>
+<nav class="lesson-nav">
+      <a class="nav-btn" href="materi-matriks.html">← Matriks</a>
+  
+      <a class="nav-btn" href="materi-matematika-ti.html">Penerapan Matematika dalam Teknologi Informasi →</a>
+  </nav>
+
+<style>
+  .lesson-nav { display: flex; justify-content: space-between; gap: 12px; margin: 32px auto; max-width: 900px; padding: 0 16px; }
+  .nav-btn { padding: 12px 18px; border-radius: 10px; background: #111; color: #fff; text-decoration: none; font-weight: 600; }
+  .nav-btn:hover { opacity: .85; }
+</style>
+<script>
+try {
+  const done = JSON.parse(localStorage.getItem('mz_done') || '[]');
+  const slug = "logika-matematika";
+  if (!done.includes(slug)) {
+    done.push(slug);
+    localStorage.setItem('mz_done', JSON.stringify(done));
+  }
+} catch (e) {}
+</script>
+<footer class="site-footer" id="tentang">
+  <div class="footer-inner">
+    <div><a class="brand footer-brand" href="index.html"><span class="brand-mark">M</span><span>MATH<span>ZONE</span><small>UNIVERSITAS NIAS</small></span></a>
+      <p>Belajar matematika, membangun pola pikir logis, dan menjelajahi teknologi.</p></div>
+    <div class="footer-meta"><strong>UNIVERSITAS NIAS</strong><span>Kelompok 1–5</span><span>Website Pembelajaran Matematika</span></div>
+  </div>
+  <div class="copyright">© 2026 MATHZONE • Universitas Nias. Dibuat untuk keperluan pembelajaran.</div>
+</footer>
+<script src="assets/script.js"></script>
+</body>
+</html>

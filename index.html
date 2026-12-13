@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="MATHZONE - Website pembelajaran matematika Universitas Nias, Kelompok 1–5.">
+  <title>Beranda | MATHZONE</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>∑</text></svg>">
+</head>
+<body>
+<header class="site-header">
+  <div class="nav-wrap">
+    <a class="brand" href="index.html"><span class="brand-mark">M</span><span>MATH<span>ZONE</span><small>UNIVERSITAS NIAS</small></span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Buka menu" aria-expanded="false">☰</button>
+    <nav class="main-nav" id="mainNav">
+      <a href="index.html">Beranda</a>
+      <a href="index.html#materi">Materi</a>
+      <a href="index.html#tentang">Tentang</a>
+    </nav>
+  </div>
+</header><main>
+  <section class="hero">
+    <div class="hero-content">
+      <span class="eyebrow">UNIVERSITAS NIAS • KELOMPOK 1–5</span>
+      <h1>Explore the World<br><span>of Mathematics.</span></h1>
+      <p>Ruang belajar digital untuk mengenal matematika, memahami konsep, dan melihat penerapannya dalam kehidupan serta teknologi informasi.</p>
+      <a class="btn btn-gold" href="#materi">Jelajahi Materi <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="hero-art" aria-label="Ilustrasi matematika">
+      <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+      <div class="math-symbol sigma">∑</div><div class="math-symbol pi">π</div>
+      <div class="math-symbol integral">∫</div><div class="math-symbol root">√x</div>
+      <div class="math-card"><span>MATHEMATICS</span><strong>∞</strong><small>Think • Explore • Understand</small></div>
+    </div>
+  </section>
+
+  <section class="intro section-wrap" id="tentang">
+    <div><span class="eyebrow dark-eyebrow">TENTANG MATHZONE</span><h2>Matematika dalam satu ruang digital.</h2></div>
+    <p>MATHZONE merupakan website pembelajaran yang mengumpulkan enam topik matematika dalam satu halaman induk. Pilih topik yang ingin dipelajari, lalu tambahkan materi kelompokmu pada halaman masing-masing.</p>
+  </section>
+
+  <!-- Profil pembuat -->
+  <section class="section-wrap" id="pembuat">
+    <style>
+  .profil-card {
+    display: flex; align-items: center; gap: 22px;
+    max-width: 640px; margin: 36px auto 10px; padding: 22px;
+    background: linear-gradient(135deg, #1e3a8a, #7c3aed);
+    color: #fff; border-radius: 18px;
+    box-shadow: 0 12px 30px rgba(0,0,0,.28);
+  }
+  .profil-card img {
+    width: 110px; height: 140px; object-fit: cover; flex-shrink: 0;
+    border-radius: 14px; border: 3px solid #fff;
+  }
+  .profil-card .profil-label { margin: 0; font-size: 13px; letter-spacing: 1px; opacity: .85; }
+  .profil-card h3 { margin: 4px 0 6px; font-size: 24px; color: #fff; }
+  .profil-card p { margin: 0; line-height: 1.5; color: #fff; }
+  @media (max-width: 520px) {
+    .profil-card { flex-direction: column; text-align: center; }
+  }
+</style>
+<div class="profil-card" id="profil">
+  <img src="assets/img/profil.jpeg" alt="Foto Imelda Zendrato">
+  <div>
+    <p class="profil-label">TENTANG PEMBUAT</p>
+    <h3>Imelda Zendrato</h3>
+    <p>Mahasiswa Teknologi Informasi<br>Universitas Nias</p>
+  </div>
+</div>
+<div class="profil-about">
+  <h3>Tentang Website Ini</h3>
+  <p>MATHZONE adalah website pembelajaran matematika dengan 6 materi, lengkap dengan poster, video, dan kuis latihan.</p>
+</div>
+<style>
+  .profil-about { max-width: 640px; margin: 20px auto 36px; padding: 0 22px; line-height: 1.6; }
+</style>  </section>
+
+  <section class="materials section-wrap" id="materi">
+    <div class="section-heading">
+      <div><span class="eyebrow dark-eyebrow">PILIH TOPIK</span><h2>Jelajahi Materi</h2></div>
+      <span class="section-note">6 halaman pembelajaran</span>
+    </div>
+    <div class="material-grid">
+              <a class="material-card" href="materi-barisan-deret.html">
+          <div class="card-top"><span class="card-number">01</span><span class="card-icon">∑</span></div>
+          <h3>Barisan dan Deret</h3>
+          <p>Mengenal pola bilangan, barisan, dan penjumlahan suku-sukunya.</p>
+          <span class="card-link">Buka halaman <b>↗</b></span>
+        </a>
+              <a class="material-card" href="materi-trigonometri-koordinat.html">
+          <div class="card-top"><span class="card-number">02</span><span class="card-icon">△</span></div>
+          <h3>Trigonometri dan Sistem Koordinat</h3>
+          <p>Mempelajari hubungan sudut, sisi segitiga, dan posisi titik.</p>
+          <span class="card-link">Buka halaman <b>↗</b></span>
+        </a>
+              <a class="material-card" href="materi-matriks.html">
+          <div class="card-top"><span class="card-number">03</span><span class="card-icon">▦</span></div>
+          <h3>Matriks</h3>
+          <p>Memahami susunan bilangan dalam baris dan kolom serta operasinya.</p>
+          <span class="card-link">Buka halaman <b>↗</b></span>
+        </a>
+              <a class="material-card" href="materi-logika-matematika.html">
+          <div class="card-top"><span class="card-number">04</span><span class="card-icon">¬</span></div>
+          <h3>Logika Matematika</h3>
+          <p>Mengenal pernyataan, operator logika, dan penalaran matematika.</p>
+          <span class="card-link">Buka halaman <b>↗</b></span>
+        </a>
+              <a class="material-card" href="materi-matematika-ti.html">
+          <div class="card-top"><span class="card-number">05</span><span class="card-icon">&lt;/&gt;</span></div>
+          <h3>Penerapan Matematika dalam Teknologi Informasi</h3>
+          <p>Melihat peran matematika dalam komputasi dan teknologi informasi.</p>
+          <span class="card-link">Buka halaman <b>↗</b></span>
+        </a>
+              <a class="material-card" href="materi-aplikasi-matematika.html">
+          <div class="card-top"><span class="card-number">06</span><span class="card-icon">ƒ(x)</span></div>
+          <h3>Aplikasi Matematika</h3>
+          <p>Menjelajahi penggunaan konsep matematika untuk menyelesaikan masalah.</p>
+          <span class="card-link">Buka halaman <b>↗</b></span>
+        </a>
+          </div>
+  </section>
+
+  <section class="quote-band">
+    <p>“Matematika bukan hanya tentang angka, tetapi juga tentang cara berpikir logis dan menemukan solusi.”</p>
+    <span>— MATHZONE</span>
+  </section>
+</main>
+<section class="progress-box">
+  <h2>Progres Belajar</h2>
+  <p id="progressText"></p>
+  <div class="bar"><div id="progressFill"></div></div>
+</section>
+
+<script>
+(function () {
+  const total = 6;
+  const valid = ["barisan-deret","trigonometri-koordinat","matriks","logika-matematika","matematika-ti","aplikasi-matematika"];
+  let done = [];
+  try { done = JSON.parse(localStorage.getItem('mz_done') || '[]'); } catch (e) {}
+  const n = done.filter(s => valid.includes(s)).length;
+  document.getElementById('progressText').textContent = n + ' dari ' + total + ' materi selesai';
+  document.getElementById('progressFill').style.width = (n / total * 100) + '%';
+})();
+</script>
+
+<style>
+  .progress-box { max-width: 900px; margin: 32px auto; padding: 24px; border-radius: 14px; background: #f5f5f7; }
+  .progress-box .bar { height: 12px; border-radius: 999px; background: #ddd; overflow: hidden; }
+  #progressFill { height: 100%; width: 0; background: #2563eb; transition: width .6s; }
+</style>
+<footer class="site-footer" id="tentang">
+  <div class="footer-inner">
+    <div><a class="brand footer-brand" href="index.html"><span class="brand-mark">M</span><span>MATH<span>ZONE</span><small>UNIVERSITAS NIAS</small></span></a>
+      <p>Belajar matematika, membangun pola pikir logis, dan menjelajahi teknologi.</p></div>
+    <div class="footer-meta"><strong>UNIVERSITAS NIAS</strong><span>Kelompok 1–5</span><span>Website Pembelajaran Matematika</span></div>
+  </div>
+  <div class="copyright">© 2026 MATHZONE • Universitas Nias. Dibuat untuk keperluan pembelajaran.</div>
+</footer>
+<script src="assets/script.js"></script>
+</body>
+</html>
