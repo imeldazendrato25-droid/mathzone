@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="MATHZONE - Website pembelajaran matematika Universitas Nias, Kelompok 1–5.">
+  <meta name="description" content="MATHZONE - Website pembelajaran matematika Universitas Nias, Kelompok 1–6.">
   <title>Logika Matematika | MATHZONE</title>
-  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/style.css?v=2">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>∑</text></svg>">
 </head>
 <body>
@@ -13,13 +13,36 @@
   <div class="nav-wrap">
     <a class="brand" href="index.html"><span class="brand-mark">M</span><span>MATH<span>ZONE</span><small>UNIVERSITAS NIAS</small></span></a>
     <button class="menu-toggle" id="menuToggle" aria-label="Buka menu" aria-expanded="false">☰</button>
-    <nav class="main-nav" id="mainNav">
+    <nav class="main-nav" id="mainNav" aria-label="Menu utama">
       <a href="index.html">Beranda</a>
-      <a href="index.html#materi">Materi</a>
-      <a href="index.html#tentang">Tentang</a>
+      <div class="nav-group "><button type="button" class="nav-trigger" aria-expanded="false">Media Interaktif<span class="caret" aria-hidden="true"></span></button><div class="nav-sub"><a href="materi-barisan-deret.html">Kelompok 1</a><a href="materi-trigonometri-koordinat.html">Kelompok 2</a><a href="materi-matriks.html">Kelompok 3</a><a href="materi-logika-matematika.html">Kelompok 4</a><a href="materi-matematika-ti.html">Kelompok 5</a><a href="materi-aplikasi-matematika.html">Kelompok 6</a></div></div>      <div class="nav-group "><button type="button" class="nav-trigger" aria-expanded="false">Infografis<span class="caret" aria-hidden="true"></span></button><div class="nav-sub"><a href="infografis.html#materi-1">Materi 1</a><a href="infografis.html#materi-2">Materi 2</a><a href="infografis.html#materi-3">Materi 3</a><a href="infografis.html#materi-4">Materi 4</a><a href="infografis.html#materi-5">Materi 5</a><a href="infografis.html#materi-6">Materi 6</a><a href="infografis.html#materi-7">Materi 7</a><a href="infografis.html#materi-8">Materi 8</a><a href="infografis.html#materi-9">Materi 9</a><a href="infografis.html#materi-10">Materi 10</a><a href="infografis.html#materi-11">Materi 11</a><a href="infografis.html#materi-12">Materi 12</a><a href="infografis.html#materi-13">Materi 13</a><a href="infografis.html#materi-14">Materi 14</a></div></div>      <div class="nav-group nav-group-right"><button type="button" class="nav-trigger" aria-expanded="false">Video<span class="caret" aria-hidden="true"></span></button><div class="nav-sub"><a href="materi-matematika-ti.html#video">Video 1</a><a href="index.html#video">Video 2</a></div></div>      <a href="index.html#tentang">Profil</a>
     </nav>
   </div>
-</header><style>
+</header>
+<script>
+(function () {
+  var groups = document.querySelectorAll('.nav-group');
+  function closeAll(except) {
+    groups.forEach(function (g) {
+      if (g !== except) {
+        g.classList.remove('open');
+        g.querySelector('.nav-trigger').setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
+  groups.forEach(function (g) {
+    var btn = g.querySelector('.nav-trigger');
+    btn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var open = g.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      closeAll(g);
+    });
+  });
+  document.addEventListener('click', function () { closeAll(null); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeAll(null); });
+})();
+</script><style>
   .poster-box { margin: 24px 0 8px; text-align: center; }
   .poster-box img {
     max-width: 100%; height: auto; border-radius: 16px;
@@ -37,6 +60,55 @@
   .video-wrap iframe {
     position: absolute; inset: 0; width: 100%; height: 100%; border: 0;
   }
+
+  /* Rumus (KaTeX) */
+  .formula-text .katex-display { margin: .3em 0; overflow-x: auto; overflow-y: hidden; }
+  .katex { font-size: 1.1em; }
+  .answer-box, .worked-example p { overflow-wrap: anywhere; }
+
+  /* Kuis */
+  .quiz-area { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+  .quiz { max-width: 860px; margin: 10px auto 0; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 32px 36px; box-shadow: 0 5px 18px #172b4d08; scroll-margin-top: 100px; }
+  .quiz .quiz-eyebrow { font-size: 11px; letter-spacing: 2px; font-weight: 700; color: #9a7738; display: block; margin-bottom: 6px; }
+  .quiz h2 { font: 800 26px Manrope, sans-serif; margin: 0 0 6px; letter-spacing: -.5px; }
+  .quiz .quiz-sub { color: var(--muted); font-size: 14px; margin: 0 0 22px; }
+  .quiz .q { padding: 20px 0; border-top: 1px solid var(--line); }
+  .quiz .q-text { margin: 0 0 12px; font-weight: 600; color: var(--ink); display: flex; gap: 10px; align-items: flex-start; }
+  .quiz .q-no { flex: 0 0 26px; height: 26px; display: grid; place-items: center; border-radius: 50%; background: var(--navy); color: var(--gold); font: 700 12px Manrope, sans-serif; margin-top: 2px; }
+  .quiz label { display: flex; align-items: center; gap: 10px; padding: 11px 14px; margin: 8px 0 0 36px; border: 1px solid var(--line); border-radius: 8px; cursor: pointer; font-size: 14px; background: #fbfbfd; transition: .15s; }
+  .quiz label:hover { border-color: var(--gold); background: #faf8f2; }
+  .quiz label:has(input:checked) { border-color: var(--gold); background: #f5f0e5; }
+  .quiz input[type=radio] { accent-color: #98743a; flex: 0 0 auto; }
+  .quiz label.benar { border-color: #6b9c72; background: #eef5ef; color: #294d32; font-weight: 600; }
+  .quiz label.salah { border-color: #c46a6a; background: #fbeeee; color: #6f2a2a; }
+  .quiz .q-note { font-size: 12px; margin: 8px 0 0 36px; min-height: 1em; color: var(--muted); }
+  .quiz .q-note.ok { color: #2f6b3a; font-weight: 600; }
+  .quiz .q-note.no { color: #9b3b3b; font-weight: 600; }
+  .quiz-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+  .quiz button { padding: 12px 22px; border-radius: 8px; font: 700 13px 'DM Sans', sans-serif; cursor: pointer; transition: .2s; }
+  #quizBtn { border: 0; background: var(--gold); color: var(--navy); }
+  #quizBtn:hover { background: var(--gold2); }
+  #quizReset { border: 1px solid var(--line); background: #fff; color: var(--ink); }
+  #quizReset:hover { border-color: var(--gold); }
+  #quizResult { display: none; margin-top: 18px; padding: 16px 18px; border-radius: 10px; background: var(--navy); color: #fff; font-weight: 700; }
+  #quizResult.show { display: block; }
+  #quizResult strong { color: var(--gold); font-size: 22px; font-family: Manrope, sans-serif; }
+  #quizResult span { display: block; margin-top: 4px; font-weight: 400; font-size: 13px; color: #c5cfdd; }
+  #quizResult.warn { background: #faf8f2; color: #725522; border-left: 3px solid var(--gold); font-weight: 600; }
+
+  /* Navigasi materi */
+  .lesson-nav { display: flex; justify-content: space-between; gap: 12px; max-width: 860px; margin: 28px auto 70px; }
+  .nav-btn { display: inline-flex; flex-direction: column; gap: 3px; max-width: 48%; padding: 14px 18px; border-radius: 10px; background: var(--navy); color: #fff; border: 1px solid rgba(217,181,104,.35); font-weight: 600; font-size: 14px; line-height: 1.4; transition: .2s; }
+  .nav-btn small { font-size: 10px; letter-spacing: 1.5px; color: var(--gold); font-weight: 700; }
+  .nav-btn:hover { background: var(--navy2); border-color: var(--gold); transform: translateY(-2px); }
+  .nav-btn.next { margin-left: auto; text-align: right; }
+  @media (max-width: 600px) {
+    .quiz { padding: 22px 18px; }
+    .quiz label, .quiz .q-note { margin-left: 0; }
+    .lesson-nav { flex-direction: column; }
+    .nav-btn { max-width: 100%; }
+    .nav-btn.next { margin-left: 0; text-align: left; }
+  }
 </style>
 <main>
   <section class="topic-hero">
@@ -53,29 +125,29 @@
       <span class="sidebar-label">NAVIGASI MATERI</span>
       <a href="#pengantar">Pengantar</a><a href="#tujuan">Tujuan Pembelajaran</a>
       <a href="#pembahasan">Materi Pembahasan</a>
-      <a href="#poster">Poster Materi</a>            <a href="#rumus">Rumus / Konsep</a>
+      <a href="#infografis">Infografis Materi</a>            <a href="#rumus">Rumus / Konsep</a>
       <a href="#contoh">Contoh Soal</a><a href="#latihan">Latihan Soal</a><a href="#kesimpulan">Kesimpulan</a>
-    </aside>
+      <a href="#kuis">Kuis Latihan</a>    </aside>
     <article class="lesson">
       <div class="lesson-welcome" id="pengantar">
-        <span class="eyebrow dark-eyebrow">UNIVERSITAS NIAS • KELOMPOK 1–5</span>
+        <span class="eyebrow dark-eyebrow">UNIVERSITAS NIAS • KELOMPOK 1–6</span>
         <h2>Logika Matematika</h2>
         <p>Logika matematika adalah cabang matematika yang mempelajari cara menyusun dan menilai pernyataan berdasarkan aturan penalaran yang benar. Logika membantu menentukan apakah suatu argumen dapat diterima secara sistematis.</p>
       </div>
       <section class="lesson-section" id="tujuan">
         <span class="section-index">01</span><div><h2>Tujuan Pembelajaran</h2><ul>
-        <li>Membedakan kalimat biasa dan pernyataan logika.</li><li>Memahami nilai kebenaran suatu pernyataan.</li><li>Mengenali operator negasi, konjungsi, disjungsi, dan implikasi.</li><li>Menggunakan tabel kebenaran untuk memeriksa pernyataan majemuk.</li>        </ul></div>
+        <li>Membedakan kalimat biasa dan pernyataan logika.</li><li>Memahami nilai kebenaran suatu pernyataan.</li><li>Mengenali operator negasi, konjungsi, disjungsi, implikasi, dan biimplikasi.</li><li>Menggunakan tabel kebenaran untuk memeriksa pernyataan majemuk.</li><li>Menerapkan hukum De Morgan pada negasi pernyataan majemuk.</li>        </ul></div>
       </section>
       <section class="lesson-section" id="pembahasan">
         <span class="section-index">02</span><div><h2>Materi Pembahasan</h2>
-        <h3>A. Pernyataan dan Nilai Kebenaran</h3><p>Pernyataan adalah kalimat deklaratif yang dapat ditentukan bernilai benar atau salah, tetapi tidak keduanya sekaligus. Contoh: “2 adalah bilangan genap” bernilai benar. Pertanyaan dan perintah bukan pernyataan.</p><h3>B. Negasi</h3><p>Negasi adalah ingkaran dari suatu pernyataan. Jika p menyatakan “Hari ini hujan”, maka negasinya adalah “Hari ini tidak hujan”. Negasi membalik nilai kebenaran pernyataan.</p><h3>C. Konjungsi dan Disjungsi</h3><p>Konjungsi (p dan q) bernilai benar jika kedua pernyataan benar. Disjungsi (p atau q) dalam logika inklusif bernilai benar jika minimal satu pernyataan benar.</p><h3>D. Implikasi dan Biimplikasi</h3><p>Implikasi (jika p maka q) hanya bernilai salah ketika p benar dan q salah. Biimplikasi (p jika dan hanya jika q) bernilai benar ketika p dan q memiliki nilai kebenaran yang sama.</p><h3>E. Tabel Kebenaran</h3><p>Tabel kebenaran menampilkan semua kemungkinan nilai benar (B) dan salah (S) dari pernyataan-pernyataan sederhana, lalu menunjukkan nilai pernyataan majemuk untuk setiap kemungkinan.</p>        </div>
+        <h3>A. Pernyataan dan Nilai Kebenaran</h3><p>Pernyataan adalah kalimat deklaratif yang dapat ditentukan bernilai benar atau salah, tetapi tidak keduanya sekaligus. Contoh: “2 adalah bilangan genap” bernilai benar. Pertanyaan dan perintah bukan pernyataan.</p><h3>B. Negasi</h3><p>Negasi adalah ingkaran dari suatu pernyataan. Jika $p$ menyatakan “Hari ini hujan”, maka negasinya ($\neg p$) adalah “Hari ini tidak hujan”. Negasi membalik nilai kebenaran pernyataan.</p><h3>C. Konjungsi dan Disjungsi</h3><p>Konjungsi ($p \land q$) bernilai benar jika kedua pernyataan benar. Disjungsi ($p \lor q$) dalam logika inklusif bernilai benar jika minimal satu pernyataan benar.</p><h3>D. Implikasi dan Biimplikasi</h3><p>Implikasi ($p \rightarrow q$, dibaca “jika $p$ maka $q$”) hanya bernilai salah ketika $p$ benar dan $q$ salah. Biimplikasi ($p \leftrightarrow q$) bernilai benar ketika $p$ dan $q$ memiliki nilai kebenaran yang sama.</p><h3>E. Tabel Kebenaran</h3><p>Tabel kebenaran menampilkan semua kemungkinan nilai benar (B) dan salah (S) dari pernyataan-pernyataan sederhana, lalu menunjukkan nilai pernyataan majemuk untuk setiap kemungkinan. Untuk $n$ pernyataan, terdapat $2^n$ baris kemungkinan. Tabel lengkap semua operator ada di bagian Rumus dan Konsep Penting.</p><h3>F. Hukum De Morgan</h3><p>Hukum De Morgan menjelaskan cara mengingkari pernyataan majemuk. Negasi dari konjungsi menjadi disjungsi dari negasi masing-masing, dan sebaliknya negasi dari disjungsi menjadi konjungsi dari negasi masing-masing.</p>        </div>
       </section>
 
-            <section class="lesson-section" id="poster">
-        <span class="section-index">🖼️</span><div><h2>Poster Materi</h2>
+            <section class="lesson-section" id="infografis">
+        <span class="section-index">🖼️</span><div><h2>Infografis Materi</h2>
         <figure class="poster-box">
-          <img src="assets/img/poster04.png" alt="Poster Logika Matematika">
-          <figcaption>Poster Logika Matematika</figcaption>
+          <img src="assets/img/infografis04.png" alt="Infografis Logika Matematika">
+          <figcaption>Infografis Logika Matematika</figcaption>
         </figure>
         </div>
       </section>
@@ -83,28 +155,30 @@
       
       <section class="lesson-section" id="rumus">
         <span class="section-index">03</span><div><h2>Rumus dan Konsep Penting</h2>
-                  <div class="formula-box"><strong>Negasi</strong><div class="formula-text">¬p</div><p>Dibaca “tidak p”.</p></div>
-                  <div class="formula-box"><strong>Konjungsi</strong><div class="formula-text">p ∧ q</div><p>Dibaca “p dan q”; benar jika p dan q keduanya benar.</p></div>
-                  <div class="formula-box"><strong>Disjungsi</strong><div class="formula-text">p ∨ q</div><p>Dibaca “p atau q”; salah hanya jika p dan q keduanya salah.</p></div>
-                  <div class="formula-box"><strong>Implikasi</strong><div class="formula-text">p → q</div><p>Dibaca “jika p maka q”; salah hanya saat p benar dan q salah.</p></div>
-                  <div class="formula-box"><strong>Biimplikasi</strong><div class="formula-text">p ↔ q</div><p>Dibaca “p jika dan hanya jika q”; benar jika nilai p dan q sama.</p></div>
+                  <div class="formula-box"><strong>Negasi</strong><div class="formula-text">$$\neg p$$</div><p>Dibaca “tidak $p$”.</p></div>
+                  <div class="formula-box"><strong>Konjungsi</strong><div class="formula-text">$$p \land q$$</div><p>Dibaca “$p$ dan $q$”; benar jika $p$ dan $q$ keduanya benar.</p></div>
+                  <div class="formula-box"><strong>Disjungsi</strong><div class="formula-text">$$p \lor q$$</div><p>Dibaca “$p$ atau $q$”; salah hanya jika $p$ dan $q$ keduanya salah.</p></div>
+                  <div class="formula-box"><strong>Implikasi</strong><div class="formula-text">$$p \rightarrow q$$</div><p>Dibaca “jika $p$ maka $q$”; salah hanya saat $p$ benar dan $q$ salah.</p></div>
+                  <div class="formula-box"><strong>Biimplikasi</strong><div class="formula-text">$$p \leftrightarrow q$$</div><p>Dibaca “$p$ jika dan hanya jika $q$”; benar jika nilai $p$ dan $q$ sama.</p></div>
+                  <div class="formula-box"><strong>Hukum De Morgan</strong><div class="formula-text">$$\neg(p \land q) \equiv \neg p \lor \neg q \qquad \neg(p \lor q) \equiv \neg p \land \neg q$$</div><p>Tanda $\equiv$ dibaca “ekuivalen”, artinya nilai kebenarannya selalu sama.</p></div>
+                  <div class="formula-box"><strong>Tabel kebenaran semua operator</strong><div class="formula-text">$$\small\begin{array}{cc|ccccc} p &amp; q &amp; \neg p &amp; p \land q &amp; p \lor q &amp; p \rightarrow q &amp; p \leftrightarrow q \\ \hline \text{B} &amp; \text{B} &amp; \text{S} &amp; \text{B} &amp; \text{B} &amp; \text{B} &amp; \text{B} \\ \text{B} &amp; \text{S} &amp; \text{S} &amp; \text{S} &amp; \text{B} &amp; \text{S} &amp; \text{S} \\ \text{S} &amp; \text{B} &amp; \text{B} &amp; \text{S} &amp; \text{B} &amp; \text{B} &amp; \text{S} \\ \text{S} &amp; \text{S} &amp; \text{B} &amp; \text{S} &amp; \text{S} &amp; \text{B} &amp; \text{B} \end{array}$$</div><p>B berarti benar dan S berarti salah.</p></div>
                 </div>
       </section>
       <section class="lesson-section" id="contoh">
         <span class="section-index">04</span><div><h2>Contoh Soal dan Penyelesaian</h2>
                   <div class="worked-example">
             <h3>Contoh 1</h3>
-            <p><strong>Soal:</strong> Misalkan p: “8 adalah bilangan genap” dan q: “8 lebih besar dari 5”. Tentukan nilai kebenaran p ∧ q.</p>
+            <p><strong>Soal:</strong> Misalkan $p$: “8 adalah bilangan genap” dan $q$: “8 lebih besar dari 5”. Tentukan nilai kebenaran $p \land q$.</p>
             <p><strong>Langkah penyelesaian:</strong></p>
-            <ol><li>Periksa p: 8 adalah bilangan genap, jadi p bernilai Benar (B).</li><li>Periksa q: 8 lebih besar dari 5, jadi q bernilai Benar (B).</li><li>Konjungsi p ∧ q dibaca “p dan q”. Konjungsi benar hanya jika keduanya benar.</li></ol>
-            <div class="answer-box"><strong>Jawaban akhir:</strong> Jadi, p ∧ q = B ∧ B = Benar.</div>
+            <ol><li>Periksa $p$: 8 adalah bilangan genap, jadi $p$ bernilai Benar (B).</li><li>Periksa $q$: 8 lebih besar dari 5, jadi $q$ bernilai Benar (B).</li><li>Konjungsi $p \land q$ dibaca “$p$ dan $q$”. Konjungsi benar hanya jika keduanya benar.</li></ol>
+            <div class="answer-box"><strong>Jawaban akhir:</strong> Jadi, $p \land q = \text{B} \land \text{B} = \text{Benar}$.</div>
           </div>
                   <div class="worked-example">
             <h3>Contoh 2</h3>
-            <p><strong>Soal:</strong> Misalkan p bernilai Benar dan q bernilai Salah. Tentukan nilai p → q (implikasi).</p>
+            <p><strong>Soal:</strong> Misalkan $p$ bernilai Benar dan $q$ bernilai Salah. Tentukan nilai $p \rightarrow q$ (implikasi).</p>
             <p><strong>Langkah penyelesaian:</strong></p>
-            <ol><li>Ingat aturan implikasi: p → q hanya bernilai Salah ketika p Benar dan q Salah.</li><li>Diketahui p = B dan q = S.</li><li>Kondisi tersebut tepat merupakan satu-satunya keadaan yang membuat implikasi salah.</li></ol>
-            <div class="answer-box"><strong>Jawaban akhir:</strong> Jadi, p → q = B → S = Salah.</div>
+            <ol><li>Ingat aturan implikasi: $p \rightarrow q$ hanya bernilai Salah ketika $p$ Benar dan $q$ Salah.</li><li>Diketahui $p = \text{B}$ dan $q = \text{S}$.</li><li>Kondisi tersebut tepat merupakan satu-satunya keadaan yang membuat implikasi salah.</li></ol>
+            <div class="answer-box"><strong>Jawaban akhir:</strong> Jadi, $p \rightarrow q = \text{B} \rightarrow \text{S} = \text{Salah}$.</div>
           </div>
                   <div class="worked-example">
             <h3>Contoh 3</h3>
@@ -113,95 +187,164 @@
             <ol><li>Negasi menyatakan bahwa pernyataan awal tidak benar.</li><li>Pernyataan awal menggunakan kata “semua”. Negasinya menyatakan bahwa terdapat setidaknya satu mahasiswa yang tidak hadir.</li></ol>
             <div class="answer-box"><strong>Jawaban akhir:</strong> Jadi, negasinya adalah “Ada setidaknya satu mahasiswa yang tidak hadir di kelas”.</div>
           </div>
+                  <div class="worked-example">
+            <h3>Contoh 4</h3>
+            <p><strong>Soal:</strong> Susunlah tabel kebenaran untuk pernyataan majemuk $\neg p \lor q$.</p>
+            <p><strong>Langkah penyelesaian:</strong></p>
+            <ol><li>Ada dua pernyataan, sehingga terdapat $2^2 = 4$ baris kemungkinan nilai.</li><li>Tentukan $\neg p$ dengan membalik nilai $p$ pada setiap baris.</li><li>Terapkan disjungsi: $\neg p \lor q$ bernilai Salah hanya jika $\neg p$ Salah dan $q$ Salah.</li></ol>
+            <div class="answer-box"><strong>Jawaban akhir:</strong> Jadi, tabelnya adalah $\small\begin{array}{cc|cc} p &amp; q &amp; \neg p &amp; \neg p \lor q \\ \hline \text{B} &amp; \text{B} &amp; \text{S} &amp; \text{B} \\ \text{B} &amp; \text{S} &amp; \text{S} &amp; \text{S} \\ \text{S} &amp; \text{B} &amp; \text{B} &amp; \text{B} \\ \text{S} &amp; \text{S} &amp; \text{B} &amp; \text{B} \end{array}$ Nilai kebenarannya sama dengan implikasi $p \rightarrow q$.</div>
+          </div>
+                  <div class="worked-example">
+            <h3>Contoh 5</h3>
+            <p><strong>Soal:</strong> Misalkan $p$: “$2 + 3 = 5$” dan $q$: “5 adalah bilangan genap”. Tentukan nilai kebenaran $p \leftrightarrow q$.</p>
+            <p><strong>Langkah penyelesaian:</strong></p>
+            <ol><li>Periksa $p$: $2 + 3 = 5$ adalah pernyataan yang benar, jadi $p = \text{B}$.</li><li>Periksa $q$: 5 adalah bilangan ganjil, jadi $q = \text{S}$.</li><li>Biimplikasi bernilai benar hanya jika $p$ dan $q$ memiliki nilai kebenaran yang sama.</li><li>Karena $p$ benar dan $q$ salah, nilainya berbeda.</li></ol>
+            <div class="answer-box"><strong>Jawaban akhir:</strong> Jadi, $p \leftrightarrow q = \text{B} \leftrightarrow \text{S} = \text{Salah}$.</div>
+          </div>
                 </div>
       </section>
       <section class="lesson-section" id="latihan">
         <span class="section-index">05</span><div><h2>Latihan Soal</h2><p>Kerjakan soal berikut untuk menguji pemahamanmu.</p>
-        <ol><li>Tentukan negasi dari: “10 adalah bilangan ganjil”.</li><li>Jika p benar dan q salah, tentukan nilai p ∧ q.</li><li>Jika p salah dan q salah, tentukan nilai p ∨ q.</li></ol>
+        <ol><li>Tentukan negasi dari: “10 adalah bilangan ganjil”.</li><li>Jika $p$ benar dan $q$ salah, tentukan nilai $p \land q$.</li><li>Jika $p$ salah dan $q$ salah, tentukan nilai $p \lor q$.</li><li>Susunlah tabel kebenaran untuk $p \land \neg q$.</li><li>Tentukan negasi dari “Ani rajin dan Budi pintar” menggunakan hukum De Morgan.</li></ol>
         <p class="small-note">Catatan: Tuliskan langkah penyelesaian agar proses berpikirmu dapat diperiksa.</p>
         </div>
       </section>
       <section class="lesson-section" id="kesimpulan">
-        <span class="section-index">06</span><div><h2>Kesimpulan</h2><p>Logika matematika membantu menyusun penalaran secara teratur. Dengan memahami nilai kebenaran dan operator logika, kita dapat menganalisis argumen, membuat keputusan, serta memahami dasar logika dalam pemrograman dan rangkaian digital.</p></div>
+        <span class="section-index">06</span><div><h2>Kesimpulan</h2><p>Logika matematika membantu menyusun penalaran secara teratur. Dengan memahami nilai kebenaran, operator logika, tabel kebenaran, dan hukum De Morgan, kita dapat menganalisis argumen, membuat keputusan, serta memahami dasar logika dalam pemrograman dan rangkaian digital.</p></div>
       </section>
 
       <div class="lesson-bottom"><span>UNIVERSITAS NIAS • KELOMPOK 1–5</span><a href="index.html">Kembali ke MATHZONE ↑</a></div>
     </article>
   </div>
 </main>
-<section class="quiz">
+
+<div class="quiz-area">
+<section class="quiz" id="kuis">
+  <span class="quiz-eyebrow">UJI PEMAHAMAN</span>
   <h2>Kuis Latihan</h2>
-      <div class="q">
-      <p><b>1.</b> Negasi dari &quot;Hari ini hujan&quot; adalah</p>
-              <label><input type="radio" name="q0" value="0"> Hari ini tidak hujan</label>
-              <label><input type="radio" name="q0" value="1"> Hari ini cerah</label>
-              <label><input type="radio" name="q0" value="2"> Besok hujan</label>
-              <label><input type="radio" name="q0" value="3"> Hari ini hujan lebat</label>
-          </div>
-      <div class="q">
-      <p><b>2.</b> Konjungsi (p ∧ q) bernilai benar jika</p>
-              <label><input type="radio" name="q1" value="0"> p benar atau q benar</label>
-              <label><input type="radio" name="q1" value="1"> p dan q keduanya benar</label>
-              <label><input type="radio" name="q1" value="2"> p salah dan q benar</label>
-              <label><input type="radio" name="q1" value="3"> p dan q keduanya salah</label>
-          </div>
-      <div class="q">
-      <p><b>3.</b> Implikasi (p → q) bernilai salah jika</p>
-              <label><input type="radio" name="q2" value="0"> p salah dan q benar</label>
-              <label><input type="radio" name="q2" value="1"> p dan q keduanya salah</label>
+  <p class="quiz-sub">Pilih satu jawaban untuk setiap soal, lalu tekan “Cek Jawaban”.</p>
+      <div class="q" data-i="0">
+      <p class="q-text"><span class="q-no">1</span><span>Negasi dari &quot;Hari ini hujan&quot; adalah</span></p>
+              <label><input type="radio" name="q0" value="0"> Besok hujan</label>
+              <label><input type="radio" name="q0" value="1"> Hari ini hujan lebat</label>
+              <label><input type="radio" name="q0" value="2"> Hari ini tidak hujan</label>
+              <label><input type="radio" name="q0" value="3"> Hari ini cerah</label>
+            <p class="q-note"></p>
+    </div>
+      <div class="q" data-i="1">
+      <p class="q-text"><span class="q-no">2</span><span>Konjungsi (p ∧ q) bernilai benar jika</span></p>
+              <label><input type="radio" name="q1" value="0"> p salah dan q benar</label>
+              <label><input type="radio" name="q1" value="1"> p dan q keduanya salah</label>
+              <label><input type="radio" name="q1" value="2"> p dan q keduanya benar</label>
+              <label><input type="radio" name="q1" value="3"> p benar atau q benar</label>
+            <p class="q-note"></p>
+    </div>
+      <div class="q" data-i="2">
+      <p class="q-text"><span class="q-no">3</span><span>Implikasi (p → q) bernilai salah jika</span></p>
+              <label><input type="radio" name="q2" value="0"> p dan q keduanya salah</label>
+              <label><input type="radio" name="q2" value="1"> p salah dan q benar</label>
               <label><input type="radio" name="q2" value="2"> p benar dan q salah</label>
               <label><input type="radio" name="q2" value="3"> p dan q keduanya benar</label>
-          </div>
-    <button type="button" id="quizBtn">Cek Skor</button>
-  <p id="quizResult"></p>
+            <p class="q-note"></p>
+    </div>
+      <div class="q" data-i="3">
+      <p class="q-text"><span class="q-no">4</span><span>Disjungsi (p ∨ q) bernilai salah jika</span></p>
+              <label><input type="radio" name="q3" value="0"> p dan q keduanya benar</label>
+              <label><input type="radio" name="q3" value="1"> p benar dan q salah</label>
+              <label><input type="radio" name="q3" value="2"> p salah dan q benar</label>
+              <label><input type="radio" name="q3" value="3"> p dan q keduanya salah</label>
+            <p class="q-note"></p>
+    </div>
+      <div class="q" data-i="4">
+      <p class="q-text"><span class="q-no">5</span><span>Menurut hukum De Morgan, negasi dari (p ∧ q) adalah</span></p>
+              <label><input type="radio" name="q4" value="0"> ¬p ∨ ¬q</label>
+              <label><input type="radio" name="q4" value="1"> ¬p ∨ q</label>
+              <label><input type="radio" name="q4" value="2"> ¬p ∧ ¬q</label>
+              <label><input type="radio" name="q4" value="3"> p ∨ q</label>
+            <p class="q-note"></p>
+    </div>
+    <div class="quiz-actions">
+    <button type="button" id="quizBtn">Cek Jawaban</button>
+    <button type="button" id="quizReset">Ulangi Kuis</button>
+  </div>
+  <div id="quizResult"></div>
 </section>
 
 <script>
-const answers = [0,1,2];
+const answers = [2,2,2,3,0];
+const resultBox = document.getElementById('quizResult');
+
 document.getElementById('quizBtn').onclick = () => {
-  let score = 0;
-  answers.forEach((a, i) => {
-    const c = document.querySelector('input[name="q' + i + '"]:checked');
-    if (c && +c.value === a) score++;
+  const blocks = document.querySelectorAll('.quiz .q');
+  let score = 0, answered = 0;
+  blocks.forEach((block, i) => {
+    if (block.querySelector('input:checked')) answered++;
   });
-  document.getElementById('quizResult').textContent =
-    'Skor kamu: ' + score + ' dari ' + answers.length + ' (nilai ' + Math.round(score / answers.length * 100) + ')';
+  if (answered < answers.length) {
+    resultBox.className = 'show warn';
+    resultBox.textContent = 'Jawab semua soal dulu ya. Baru ' + answered + ' dari ' + answers.length + ' soal yang dijawab.';
+    return;
+  }
+  blocks.forEach((block, i) => {
+    const labels = block.querySelectorAll('label');
+    const note = block.querySelector('.q-note');
+    const chosen = +block.querySelector('input:checked').value;
+    labels.forEach(l => l.classList.remove('benar', 'salah'));
+    labels[answers[i]].classList.add('benar');
+    if (chosen === answers[i]) {
+      score++;
+      note.textContent = 'Benar!';
+      note.className = 'q-note ok';
+    } else {
+      labels[chosen].classList.add('salah');
+      note.textContent = 'Kurang tepat. Jawaban yang benar ditandai hijau.';
+      note.className = 'q-note no';
+    }
+  });
+  const nilai = Math.round(score / answers.length * 100);
+  let pesan = 'Terus berlatih, kamu pasti bisa!';
+  if (nilai === 100) pesan = 'Luar biasa, semua jawabanmu benar!';
+  else if (nilai >= 70) pesan = 'Bagus! Pemahamanmu sudah baik.';
+  resultBox.className = 'show';
+  resultBox.innerHTML = 'Skor kamu: <strong>' + score + ' / ' + answers.length + '</strong> (nilai ' + nilai + ')<span>' + pesan + '</span>';
+};
+
+document.getElementById('quizReset').onclick = () => {
+  document.querySelectorAll('.quiz input:checked').forEach(r => r.checked = false);
+  document.querySelectorAll('.quiz label').forEach(l => l.classList.remove('benar', 'salah'));
+  document.querySelectorAll('.quiz .q-note').forEach(n => { n.textContent = ''; n.className = 'q-note'; });
+  resultBox.className = '';
+  document.getElementById('kuis').scrollIntoView({ behavior: 'smooth' });
 };
 </script>
 
-<style>
-  .quiz { max-width: 900px; margin: 32px auto; padding: 24px; border-radius: 14px; background: #f5f5f7; }
-  .quiz .q { margin-bottom: 18px; }
-  .quiz label { display: block; padding: 6px 0; cursor: pointer; }
-  .quiz button { padding: 12px 20px; border: 0; border-radius: 10px; background: #111; color: #fff; font-weight: 600; cursor: pointer; }
-  #quizResult { margin-top: 14px; font-weight: 700; }
-</style>
 <nav class="lesson-nav">
-      <a class="nav-btn" href="materi-matriks.html">← Matriks</a>
-  
-      <a class="nav-btn" href="materi-matematika-ti.html">Penerapan Matematika dalam Teknologi Informasi →</a>
+      <a class="nav-btn prev" href="materi-matriks.html"><small>← SEBELUMNYA</small>Matriks</a>
+        <a class="nav-btn next" href="materi-matematika-ti.html"><small>BERIKUTNYA →</small>Penerapan Matematika dalam Teknologi Informasi</a>
   </nav>
+</div>
 
-<style>
-  .lesson-nav { display: flex; justify-content: space-between; gap: 12px; margin: 32px auto; max-width: 900px; padding: 0 16px; }
-  .nav-btn { padding: 12px 18px; border-radius: 10px; background: #111; color: #fff; text-decoration: none; font-weight: 600; }
-  .nav-btn:hover { opacity: .85; }
-</style>
 <script>
 try {
   const done = JSON.parse(localStorage.getItem('mz_done') || '[]');
-  const slug = "logika-matematika";
+  const slug = "aplikasi-matematika";
   if (!done.includes(slug)) {
     done.push(slug);
     localStorage.setItem('mz_done', JSON.stringify(done));
   }
 } catch (e) {}
 </script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
+
 <footer class="site-footer" id="tentang">
   <div class="footer-inner">
     <div><a class="brand footer-brand" href="index.html"><span class="brand-mark">M</span><span>MATH<span>ZONE</span><small>UNIVERSITAS NIAS</small></span></a>
       <p>Belajar matematika, membangun pola pikir logis, dan menjelajahi teknologi.</p></div>
-    <div class="footer-meta"><strong>UNIVERSITAS NIAS</strong><span>Kelompok 1–5</span><span>Website Pembelajaran Matematika</span></div>
+    <div class="footer-meta"><strong>UNIVERSITAS NIAS</strong><span>Kelompok 1–6</span><span>Website Pembelajaran Matematika</span></div>
   </div>
   <div class="copyright">© 2026 MATHZONE • Universitas Nias. Dibuat untuk keperluan pembelajaran.</div>
 </footer>

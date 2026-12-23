@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="MATHZONE - Website pembelajaran matematika Universitas Nias, Kelompok 1–5.">
+  <meta name="description" content="MATHZONE - Website pembelajaran matematika Universitas Nias, Kelompok 1–6.">
   <title>Barisan dan Deret | MATHZONE</title>
-  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/style.css?v=2">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>∑</text></svg>">
 </head>
 <body>
@@ -13,13 +13,36 @@
   <div class="nav-wrap">
     <a class="brand" href="index.html"><span class="brand-mark">M</span><span>MATH<span>ZONE</span><small>UNIVERSITAS NIAS</small></span></a>
     <button class="menu-toggle" id="menuToggle" aria-label="Buka menu" aria-expanded="false">☰</button>
-    <nav class="main-nav" id="mainNav">
+    <nav class="main-nav" id="mainNav" aria-label="Menu utama">
       <a href="index.html">Beranda</a>
-      <a href="index.html#materi">Materi</a>
-      <a href="index.html#tentang">Tentang</a>
+      <div class="nav-group "><button type="button" class="nav-trigger" aria-expanded="false">Media Interaktif<span class="caret" aria-hidden="true"></span></button><div class="nav-sub"><a href="materi-barisan-deret.html">Kelompok 1</a><a href="materi-trigonometri-koordinat.html">Kelompok 2</a><a href="materi-matriks.html">Kelompok 3</a><a href="materi-logika-matematika.html">Kelompok 4</a><a href="materi-matematika-ti.html">Kelompok 5</a><a href="materi-aplikasi-matematika.html">Kelompok 6</a></div></div>      <div class="nav-group "><button type="button" class="nav-trigger" aria-expanded="false">Infografis<span class="caret" aria-hidden="true"></span></button><div class="nav-sub"><a href="infografis.html#materi-1">Materi 1</a><a href="infografis.html#materi-2">Materi 2</a><a href="infografis.html#materi-3">Materi 3</a><a href="infografis.html#materi-4">Materi 4</a><a href="infografis.html#materi-5">Materi 5</a><a href="infografis.html#materi-6">Materi 6</a><a href="infografis.html#materi-7">Materi 7</a><a href="infografis.html#materi-8">Materi 8</a><a href="infografis.html#materi-9">Materi 9</a><a href="infografis.html#materi-10">Materi 10</a><a href="infografis.html#materi-11">Materi 11</a><a href="infografis.html#materi-12">Materi 12</a><a href="infografis.html#materi-13">Materi 13</a><a href="infografis.html#materi-14">Materi 14</a></div></div>      <div class="nav-group nav-group-right"><button type="button" class="nav-trigger" aria-expanded="false">Video<span class="caret" aria-hidden="true"></span></button><div class="nav-sub"><a href="materi-matematika-ti.html#video">Video 1</a><a href="index.html#video">Video 2</a></div></div>      <a href="index.html#tentang">Profil</a>
     </nav>
   </div>
-</header><style>
+</header>
+<script>
+(function () {
+  var groups = document.querySelectorAll('.nav-group');
+  function closeAll(except) {
+    groups.forEach(function (g) {
+      if (g !== except) {
+        g.classList.remove('open');
+        g.querySelector('.nav-trigger').setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
+  groups.forEach(function (g) {
+    var btn = g.querySelector('.nav-trigger');
+    btn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var open = g.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      closeAll(g);
+    });
+  });
+  document.addEventListener('click', function () { closeAll(null); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeAll(null); });
+})();
+</script><style>
   .poster-box { margin: 24px 0 8px; text-align: center; }
   .poster-box img {
     max-width: 100%; height: auto; border-radius: 16px;
@@ -37,6 +60,55 @@
   .video-wrap iframe {
     position: absolute; inset: 0; width: 100%; height: 100%; border: 0;
   }
+
+  /* Rumus (KaTeX) */
+  .formula-text .katex-display { margin: .3em 0; overflow-x: auto; overflow-y: hidden; }
+  .katex { font-size: 1.1em; }
+  .answer-box, .worked-example p { overflow-wrap: anywhere; }
+
+  /* Kuis */
+  .quiz-area { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+  .quiz { max-width: 860px; margin: 10px auto 0; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 32px 36px; box-shadow: 0 5px 18px #172b4d08; scroll-margin-top: 100px; }
+  .quiz .quiz-eyebrow { font-size: 11px; letter-spacing: 2px; font-weight: 700; color: #9a7738; display: block; margin-bottom: 6px; }
+  .quiz h2 { font: 800 26px Manrope, sans-serif; margin: 0 0 6px; letter-spacing: -.5px; }
+  .quiz .quiz-sub { color: var(--muted); font-size: 14px; margin: 0 0 22px; }
+  .quiz .q { padding: 20px 0; border-top: 1px solid var(--line); }
+  .quiz .q-text { margin: 0 0 12px; font-weight: 600; color: var(--ink); display: flex; gap: 10px; align-items: flex-start; }
+  .quiz .q-no { flex: 0 0 26px; height: 26px; display: grid; place-items: center; border-radius: 50%; background: var(--navy); color: var(--gold); font: 700 12px Manrope, sans-serif; margin-top: 2px; }
+  .quiz label { display: flex; align-items: center; gap: 10px; padding: 11px 14px; margin: 8px 0 0 36px; border: 1px solid var(--line); border-radius: 8px; cursor: pointer; font-size: 14px; background: #fbfbfd; transition: .15s; }
+  .quiz label:hover { border-color: var(--gold); background: #faf8f2; }
+  .quiz label:has(input:checked) { border-color: var(--gold); background: #f5f0e5; }
+  .quiz input[type=radio] { accent-color: #98743a; flex: 0 0 auto; }
+  .quiz label.benar { border-color: #6b9c72; background: #eef5ef; color: #294d32; font-weight: 600; }
+  .quiz label.salah { border-color: #c46a6a; background: #fbeeee; color: #6f2a2a; }
+  .quiz .q-note { font-size: 12px; margin: 8px 0 0 36px; min-height: 1em; color: var(--muted); }
+  .quiz .q-note.ok { color: #2f6b3a; font-weight: 600; }
+  .quiz .q-note.no { color: #9b3b3b; font-weight: 600; }
+  .quiz-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+  .quiz button { padding: 12px 22px; border-radius: 8px; font: 700 13px 'DM Sans', sans-serif; cursor: pointer; transition: .2s; }
+  #quizBtn { border: 0; background: var(--gold); color: var(--navy); }
+  #quizBtn:hover { background: var(--gold2); }
+  #quizReset { border: 1px solid var(--line); background: #fff; color: var(--ink); }
+  #quizReset:hover { border-color: var(--gold); }
+  #quizResult { display: none; margin-top: 18px; padding: 16px 18px; border-radius: 10px; background: var(--navy); color: #fff; font-weight: 700; }
+  #quizResult.show { display: block; }
+  #quizResult strong { color: var(--gold); font-size: 22px; font-family: Manrope, sans-serif; }
+  #quizResult span { display: block; margin-top: 4px; font-weight: 400; font-size: 13px; color: #c5cfdd; }
+  #quizResult.warn { background: #faf8f2; color: #725522; border-left: 3px solid var(--gold); font-weight: 600; }
+
+  /* Navigasi materi */
+  .lesson-nav { display: flex; justify-content: space-between; gap: 12px; max-width: 860px; margin: 28px auto 70px; }
+  .nav-btn { display: inline-flex; flex-direction: column; gap: 3px; max-width: 48%; padding: 14px 18px; border-radius: 10px; background: var(--navy); color: #fff; border: 1px solid rgba(217,181,104,.35); font-weight: 600; font-size: 14px; line-height: 1.4; transition: .2s; }
+  .nav-btn small { font-size: 10px; letter-spacing: 1.5px; color: var(--gold); font-weight: 700; }
+  .nav-btn:hover { background: var(--navy2); border-color: var(--gold); transform: translateY(-2px); }
+  .nav-btn.next { margin-left: auto; text-align: right; }
+  @media (max-width: 600px) {
+    .quiz { padding: 22px 18px; }
+    .quiz label, .quiz .q-note { margin-left: 0; }
+    .lesson-nav { flex-direction: column; }
+    .nav-btn { max-width: 100%; }
+    .nav-btn.next { margin-left: 0; text-align: left; }
+  }
 </style>
 <main>
   <section class="topic-hero">
@@ -53,29 +125,29 @@
       <span class="sidebar-label">NAVIGASI MATERI</span>
       <a href="#pengantar">Pengantar</a><a href="#tujuan">Tujuan Pembelajaran</a>
       <a href="#pembahasan">Materi Pembahasan</a>
-      <a href="#poster">Poster Materi</a>            <a href="#rumus">Rumus / Konsep</a>
+      <a href="#infografis">Infografis Materi</a>            <a href="#rumus">Rumus / Konsep</a>
       <a href="#contoh">Contoh Soal</a><a href="#latihan">Latihan Soal</a><a href="#kesimpulan">Kesimpulan</a>
-    </aside>
+      <a href="#kuis">Kuis Latihan</a>    </aside>
     <article class="lesson">
       <div class="lesson-welcome" id="pengantar">
-        <span class="eyebrow dark-eyebrow">UNIVERSITAS NIAS • KELOMPOK 1–5</span>
+        <span class="eyebrow dark-eyebrow">UNIVERSITAS NIAS • KELOMPOK 1–6</span>
         <h2>Barisan dan Deret</h2>
         <p>Barisan dan deret merupakan materi matematika yang membahas susunan bilangan berdasarkan pola tertentu serta penjumlahan suku-sukunya. Konsep ini membantu kita mengenali keteraturan dan membuat perkiraan.</p>
       </div>
       <section class="lesson-section" id="tujuan">
         <span class="section-index">01</span><div><h2>Tujuan Pembelajaran</h2><ul>
-        <li>Memahami pengertian barisan dan deret.</li><li>Membedakan barisan aritmetika dan geometri.</li><li>Menggunakan rumus suku ke-n dan jumlah n suku.</li><li>Menyelesaikan masalah sederhana yang berkaitan dengan pola bilangan.</li>        </ul></div>
+        <li>Memahami pengertian barisan dan deret.</li><li>Membedakan barisan aritmetika dan geometri.</li><li>Menggunakan rumus suku ke-$n$ dan jumlah $n$ suku.</li><li>Mengenal barisan Fibonacci dan deret geometri tak hingga.</li><li>Menyelesaikan masalah sederhana yang berkaitan dengan pola bilangan.</li>        </ul></div>
       </section>
       <section class="lesson-section" id="pembahasan">
         <span class="section-index">02</span><div><h2>Materi Pembahasan</h2>
-        <h3>A. Barisan Bilangan</h3><p>Barisan bilangan adalah urutan bilangan yang disusun mengikuti aturan atau pola tertentu. Setiap bilangan dalam barisan disebut suku. Contoh: 2, 4, 6, 8, 10, ... memiliki pola bertambah 2.</p><h3>B. Barisan Aritmetika</h3><p>Barisan aritmetika adalah barisan yang memiliki selisih tetap antara dua suku berurutan. Selisih tetap tersebut disebut beda (b). Contoh: 3, 7, 11, 15, ... memiliki beda 4.</p><h3>C. Deret Aritmetika</h3><p>Deret aritmetika adalah hasil penjumlahan suku-suku dari barisan aritmetika. Contoh: 3 + 7 + 11 + 15 + ... .</p><h3>D. Barisan dan Deret Geometri</h3><p>Barisan geometri adalah barisan yang memiliki perbandingan tetap antara dua suku berurutan. Perbandingan tersebut disebut rasio (r). Contoh: 2, 6, 18, 54, ... memiliki rasio 3. Deret geometri adalah penjumlahan suku-suku barisan geometri.</p>        </div>
+        <h3>A. Barisan Bilangan</h3><p>Barisan bilangan adalah urutan bilangan yang disusun mengikuti aturan atau pola tertentu. Setiap bilangan dalam barisan disebut suku. Contoh: $2, 4, 6, 8, 10, \dots$ memiliki pola bertambah 2.</p><h3>B. Barisan Aritmetika</h3><p>Barisan aritmetika adalah barisan yang memiliki selisih tetap antara dua suku berurutan. Selisih tetap tersebut disebut beda ($b$). Contoh: $3, 7, 11, 15, \dots$ memiliki beda 4.</p><h3>C. Deret Aritmetika</h3><p>Deret aritmetika adalah hasil penjumlahan suku-suku dari barisan aritmetika. Contoh: $3 + 7 + 11 + 15 + \dots$</p><h3>D. Barisan dan Deret Geometri</h3><p>Barisan geometri adalah barisan yang memiliki perbandingan tetap antara dua suku berurutan. Perbandingan tersebut disebut rasio ($r$). Contoh: $2, 6, 18, 54, \dots$ memiliki rasio 3. Deret geometri adalah penjumlahan suku-suku barisan geometri.</p><h3>E. Barisan Fibonacci</h3><p>Barisan Fibonacci adalah barisan yang setiap sukunya merupakan jumlah dua suku sebelumnya. Contoh: $1, 1, 2, 3, 5, 8, 13, 21, \dots$ Pola ini banyak ditemukan di alam, misalnya pada susunan kelopak bunga dan spiral cangkang.</p><h3>F. Deret Geometri Tak Hingga</h3><p>Deret geometri tak hingga adalah deret geometri yang suku-sukunya terus berlanjut tanpa berhenti. Jika rasionya berada di antara $-1$ dan $1$, jumlah deret tersebut mendekati suatu nilai tertentu yang disebut konvergen. Contoh: $8 + 4 + 2 + 1 + \dots$</p>        </div>
       </section>
 
-            <section class="lesson-section" id="poster">
-        <span class="section-index">🖼️</span><div><h2>Poster Materi</h2>
+            <section class="lesson-section" id="infografis">
+        <span class="section-index">🖼️</span><div><h2>Infografis Materi</h2>
         <figure class="poster-box">
-          <img src="assets/img/poster01.png" alt="Poster Barisan dan Deret">
-          <figcaption>Poster Barisan dan Deret</figcaption>
+          <img src="assets/img/infografis01.png" alt="Infografis Barisan dan Deret">
+          <figcaption>Infografis Barisan dan Deret</figcaption>
         </figure>
         </div>
       </section>
@@ -83,123 +155,194 @@
       
       <section class="lesson-section" id="rumus">
         <span class="section-index">03</span><div><h2>Rumus dan Konsep Penting</h2>
-                  <div class="formula-box"><strong>Suku ke-n barisan aritmetika</strong><div class="formula-text">Uₙ = a + (n − 1)b</div><p>a adalah suku pertama, b adalah beda, dan n adalah nomor suku.</p></div>
-                  <div class="formula-box"><strong>Jumlah n suku deret aritmetika</strong><div class="formula-text">Sₙ = n/2 [2a + (n − 1)b]</div><p>Bentuk lain: Sₙ = n/2 (a + Uₙ).</p></div>
-                  <div class="formula-box"><strong>Suku ke-n barisan geometri</strong><div class="formula-text">Uₙ = a × r⁽ⁿ⁻¹⁾</div><p>a adalah suku pertama dan r adalah rasio.</p></div>
-                  <div class="formula-box"><strong>Jumlah n suku deret geometri (r ≠ 1)</strong><div class="formula-text">Sₙ = a(rⁿ − 1)/(r − 1)</div><p>Dapat digunakan untuk r &gt; 1 maupun 0 &lt; r &lt; 1, selama r ≠ 1.</p></div>
+                  <div class="formula-box"><strong>Suku ke-$n$ barisan aritmetika</strong><div class="formula-text">$$U_n = a + (n-1)b$$</div><p>$a$ adalah suku pertama, $b$ adalah beda, dan $n$ adalah nomor suku.</p></div>
+                  <div class="formula-box"><strong>Jumlah $n$ suku deret aritmetika</strong><div class="formula-text">$$S_n = \dfrac{n}{2}\left[2a + (n-1)b\right]$$</div><p>Bentuk lain: $S_n = \dfrac{n}{2}(a + U_n)$.</p></div>
+                  <div class="formula-box"><strong>Suku ke-$n$ barisan geometri</strong><div class="formula-text">$$U_n = a \times r^{\,n-1}$$</div><p>$a$ adalah suku pertama dan $r$ adalah rasio.</p></div>
+                  <div class="formula-box"><strong>Jumlah $n$ suku deret geometri ($r \ne 1$)</strong><div class="formula-text">$$S_n = \dfrac{a\,(r^n - 1)}{r - 1}$$</div><p>Dapat digunakan untuk $r \gt 1$ maupun $0 \lt r \lt 1$, selama $r \ne 1$.</p></div>
+                  <div class="formula-box"><strong>Jumlah deret geometri tak hingga</strong><div class="formula-text">$$S_{\infty} = \dfrac{a}{1 - r}$$</div><p>Hanya berlaku jika $-1 \lt r \lt 1$.</p></div>
+                  <div class="formula-box"><strong>Barisan Fibonacci</strong><div class="formula-text">$$U_n = U_{n-1} + U_{n-2}$$</div><p>Dimulai dari $U_1 = 1$ dan $U_2 = 1$.</p></div>
                 </div>
       </section>
       <section class="lesson-section" id="contoh">
         <span class="section-index">04</span><div><h2>Contoh Soal dan Penyelesaian</h2>
                   <div class="worked-example">
             <h3>Contoh 1</h3>
-            <p><strong>Soal:</strong> Diketahui barisan aritmetika 4, 7, 10, 13, ... Tentukan suku ke-10.</p>
+            <p><strong>Soal:</strong> Diketahui barisan aritmetika $4, 7, 10, 13, \dots$ Tentukan suku ke-10.</p>
             <p><strong>Langkah penyelesaian:</strong></p>
-            <ol><li>Identifikasi suku pertama: a = 4.</li><li>Tentukan beda: b = 7 − 4 = 3.</li><li>Diketahui nomor suku n = 10.</li><li>Gunakan rumus Uₙ = a + (n − 1)b.</li><li>Substitusikan: U₁₀ = 4 + (10 − 1) × 3 = 4 + 27 = 31.</li></ol>
-            <div class="answer-box"><strong>Jawaban akhir:</strong> Jadi, suku ke-10 adalah 31.</div>
+            <ol><li>Identifikasi suku pertama: $a = 4$.</li><li>Tentukan beda: $b = 7 - 4 = 3$.</li><li>Diketahui nomor suku $n = 10$.</li><li>Gunakan rumus $U_n = a + (n-1)b$.</li><li>Substitusikan: $U_{10} = 4 + (10-1) \times 3 = 4 + 27 = 31$.</li></ol>
+            <div class="answer-box"><strong>Jawaban akhir:</strong> Jadi, suku ke-10 adalah $31$.</div>
           </div>
                   <div class="worked-example">
             <h3>Contoh 2</h3>
-            <p><strong>Soal:</strong> Tentukan jumlah 5 suku pertama dari deret 2 + 5 + 8 + 11 + 14.</p>
+            <p><strong>Soal:</strong> Tentukan jumlah 5 suku pertama dari deret $2 + 5 + 8 + 11 + 14$.</p>
             <p><strong>Langkah penyelesaian:</strong></p>
-            <ol><li>Diketahui a = 2, beda b = 3, dan n = 5.</li><li>Gunakan rumus Sₙ = n/2 [2a + (n − 1)b].</li><li>Masukkan nilai: S₅ = 5/2 [2(2) + (5 − 1)3].</li><li>Hitung bagian dalam kurung: S₅ = 5/2 [4 + 12] = 5/2 × 16.</li><li>Kalikan: S₅ = 40.</li></ol>
-            <div class="answer-box"><strong>Jawaban akhir:</strong> Jadi, jumlah 5 suku pertama adalah 40.</div>
+            <ol><li>Diketahui $a = 2$, beda $b = 3$, dan $n = 5$.</li><li>Gunakan rumus $S_n = \dfrac{n}{2}\left[2a + (n-1)b\right]$.</li><li>Masukkan nilai: $S_5 = \dfrac{5}{2}\left[2(2) + (5-1)3\right]$.</li><li>Hitung bagian dalam kurung: $S_5 = \dfrac{5}{2}\left[4 + 12\right] = \dfrac{5}{2} \times 16$.</li><li>Kalikan: $S_5 = 40$.</li></ol>
+            <div class="answer-box"><strong>Jawaban akhir:</strong> Jadi, jumlah 5 suku pertama adalah $40$.</div>
           </div>
                   <div class="worked-example">
             <h3>Contoh 3</h3>
-            <p><strong>Soal:</strong> Barisan geometri 2, 6, 18, 54, ... memiliki rasio tetap. Tentukan suku ke-6.</p>
+            <p><strong>Soal:</strong> Barisan geometri $2, 6, 18, 54, \dots$ memiliki rasio tetap. Tentukan suku ke-6.</p>
             <p><strong>Langkah penyelesaian:</strong></p>
-            <ol><li>Suku pertama a = 2.</li><li>Rasio r = 6 ÷ 2 = 3.</li><li>Nomor suku n = 6.</li><li>Gunakan rumus Uₙ = a × r⁽ⁿ⁻¹⁾.</li><li>U₆ = 2 × 3⁽⁶⁻¹⁾ = 2 × 3⁵ = 2 × 243 = 486.</li></ol>
-            <div class="answer-box"><strong>Jawaban akhir:</strong> Jadi, suku ke-6 adalah 486.</div>
+            <ol><li>Suku pertama $a = 2$.</li><li>Rasio $r = 6 \div 2 = 3$.</li><li>Nomor suku $n = 6$.</li><li>Gunakan rumus $U_n = a \times r^{\,n-1}$.</li><li>$U_6 = 2 \times 3^{6-1} = 2 \times 3^5 = 2 \times 243 = 486$.</li></ol>
+            <div class="answer-box"><strong>Jawaban akhir:</strong> Jadi, suku ke-6 adalah $486$.</div>
+          </div>
+                  <div class="worked-example">
+            <h3>Contoh 4</h3>
+            <p><strong>Soal:</strong> Tentukan jumlah 5 suku pertama dari deret geometri $2 + 6 + 18 + 54 + 162$.</p>
+            <p><strong>Langkah penyelesaian:</strong></p>
+            <ol><li>Diketahui $a = 2$, rasio $r = 3$, dan $n = 5$.</li><li>Karena $r \ne 1$, gunakan rumus $S_n = \dfrac{a\,(r^n - 1)}{r - 1}$.</li><li>Substitusikan: $S_5 = \dfrac{2\,(3^5 - 1)}{3 - 1} = \dfrac{2\,(243 - 1)}{2}$.</li><li>Hitung: $S_5 = \dfrac{2 \times 242}{2} = 242$.</li></ol>
+            <div class="answer-box"><strong>Jawaban akhir:</strong> Jadi, jumlah 5 suku pertama adalah $242$.</div>
+          </div>
+                  <div class="worked-example">
+            <h3>Contoh 5</h3>
+            <p><strong>Soal:</strong> Tentukan jumlah deret geometri tak hingga $8 + 4 + 2 + 1 + \dots$</p>
+            <p><strong>Langkah penyelesaian:</strong></p>
+            <ol><li>Suku pertama $a = 8$.</li><li>Rasio $r = 4 \div 8 = \dfrac{1}{2}$.</li><li>Karena $-1 \lt r \lt 1$, deret ini konvergen dan jumlahnya dapat dihitung.</li><li>Gunakan rumus $S_{\infty} = \dfrac{a}{1 - r} = \dfrac{8}{1 - \frac{1}{2}} = \dfrac{8}{\frac{1}{2}}$.</li><li>Hitung: $S_{\infty} = 8 \times 2 = 16$.</li></ol>
+            <div class="answer-box"><strong>Jawaban akhir:</strong> Jadi, jumlah deret tak hingga tersebut adalah $16$.</div>
           </div>
                 </div>
       </section>
       <section class="lesson-section" id="latihan">
         <span class="section-index">05</span><div><h2>Latihan Soal</h2><p>Kerjakan soal berikut untuk menguji pemahamanmu.</p>
-        <ol><li>Barisan 5, 9, 13, 17, ... memiliki beda berapa?</li><li>Tentukan suku ke-12 dari barisan 2, 5, 8, 11, ... .</li><li>Tentukan tiga suku berikutnya dari barisan geometri 3, 6, 12, 24, ... .</li></ol>
+        <ol><li>Barisan $5, 9, 13, 17, \dots$ memiliki beda berapa?</li><li>Tentukan suku ke-12 dari barisan $2, 5, 8, 11, \dots$</li><li>Tentukan tiga suku berikutnya dari barisan geometri $3, 6, 12, 24, \dots$</li><li>Tentukan jumlah 4 suku pertama dari deret geometri $3 + 6 + 12 + 24$.</li><li>Tentukan jumlah deret geometri tak hingga $9 + 3 + 1 + \dots$</li></ol>
         <p class="small-note">Catatan: Tuliskan langkah penyelesaian agar proses berpikirmu dapat diperiksa.</p>
         </div>
       </section>
       <section class="lesson-section" id="kesimpulan">
-        <span class="section-index">06</span><div><h2>Kesimpulan</h2><p>Barisan menunjukkan susunan bilangan berdasarkan pola, sedangkan deret merupakan penjumlahan suku-suku barisan. Barisan aritmetika memiliki beda tetap dan barisan geometri memiliki rasio tetap. Rumus kedua jenis barisan ini dapat digunakan untuk menentukan suku maupun jumlah suku tertentu.</p></div>
+        <span class="section-index">06</span><div><h2>Kesimpulan</h2><p>Barisan menunjukkan susunan bilangan berdasarkan pola, sedangkan deret merupakan penjumlahan suku-suku barisan. Barisan aritmetika memiliki beda tetap dan barisan geometri memiliki rasio tetap. Rumus kedua jenis barisan ini dapat digunakan untuk menentukan suku maupun jumlah suku tertentu, bahkan jumlah deret geometri tak hingga yang konvergen.</p></div>
       </section>
 
       <div class="lesson-bottom"><span>UNIVERSITAS NIAS • KELOMPOK 1–5</span><a href="index.html">Kembali ke MATHZONE ↑</a></div>
     </article>
   </div>
 </main>
-<section class="quiz">
+
+<div class="quiz-area">
+<section class="quiz" id="kuis">
+  <span class="quiz-eyebrow">UJI PEMAHAMAN</span>
   <h2>Kuis Latihan</h2>
-      <div class="q">
-      <p><b>1.</b> Suku ke-10 dari barisan 2, 5, 8, ... adalah</p>
-              <label><input type="radio" name="q0" value="0"> 26</label>
+  <p class="quiz-sub">Pilih satu jawaban untuk setiap soal, lalu tekan “Cek Jawaban”.</p>
+      <div class="q" data-i="0">
+      <p class="q-text"><span class="q-no">1</span><span>Suku ke-10 dari barisan 2, 5, 8, ... adalah</span></p>
+              <label><input type="radio" name="q0" value="0"> 35</label>
               <label><input type="radio" name="q0" value="1"> 29</label>
               <label><input type="radio" name="q0" value="2"> 32</label>
-              <label><input type="radio" name="q0" value="3"> 35</label>
-          </div>
-      <div class="q">
-      <p><b>2.</b> Rasio dari barisan 2, 6, 18, 54, ... adalah</p>
+              <label><input type="radio" name="q0" value="3"> 26</label>
+            <p class="q-note"></p>
+    </div>
+      <div class="q" data-i="1">
+      <p class="q-text"><span class="q-no">2</span><span>Rasio dari barisan 2, 6, 18, 54, ... adalah</span></p>
               <label><input type="radio" name="q1" value="0"> 2</label>
-              <label><input type="radio" name="q1" value="1"> 3</label>
-              <label><input type="radio" name="q1" value="2"> 4</label>
-              <label><input type="radio" name="q1" value="3"> 6</label>
-          </div>
-      <div class="q">
-      <p><b>3.</b> Jumlah 5 suku pertama deret aritmetika dengan a = 1 dan b = 2 adalah</p>
-              <label><input type="radio" name="q2" value="0"> 20</label>
-              <label><input type="radio" name="q2" value="1"> 25</label>
-              <label><input type="radio" name="q2" value="2"> 30</label>
-              <label><input type="radio" name="q2" value="3"> 35</label>
-          </div>
-    <button type="button" id="quizBtn">Cek Skor</button>
-  <p id="quizResult"></p>
+              <label><input type="radio" name="q1" value="1"> 6</label>
+              <label><input type="radio" name="q1" value="2"> 3</label>
+              <label><input type="radio" name="q1" value="3"> 4</label>
+            <p class="q-note"></p>
+    </div>
+      <div class="q" data-i="2">
+      <p class="q-text"><span class="q-no">3</span><span>Jumlah 5 suku pertama deret aritmetika dengan a = 1 dan b = 2 adalah</span></p>
+              <label><input type="radio" name="q2" value="0"> 35</label>
+              <label><input type="radio" name="q2" value="1"> 20</label>
+              <label><input type="radio" name="q2" value="2"> 25</label>
+              <label><input type="radio" name="q2" value="3"> 30</label>
+            <p class="q-note"></p>
+    </div>
+      <div class="q" data-i="3">
+      <p class="q-text"><span class="q-no">4</span><span>Jumlah deret geometri tak hingga 6 + 3 + 1,5 + ... adalah</span></p>
+              <label><input type="radio" name="q3" value="0"> 12</label>
+              <label><input type="radio" name="q3" value="1"> 9</label>
+              <label><input type="radio" name="q3" value="2"> 10</label>
+              <label><input type="radio" name="q3" value="3"> 18</label>
+            <p class="q-note"></p>
+    </div>
+      <div class="q" data-i="4">
+      <p class="q-text"><span class="q-no">5</span><span>Suku ke-8 barisan Fibonacci 1, 1, 2, 3, 5, ... adalah</span></p>
+              <label><input type="radio" name="q4" value="0"> 21</label>
+              <label><input type="radio" name="q4" value="1"> 18</label>
+              <label><input type="radio" name="q4" value="2"> 34</label>
+              <label><input type="radio" name="q4" value="3"> 13</label>
+            <p class="q-note"></p>
+    </div>
+    <div class="quiz-actions">
+    <button type="button" id="quizBtn">Cek Jawaban</button>
+    <button type="button" id="quizReset">Ulangi Kuis</button>
+  </div>
+  <div id="quizResult"></div>
 </section>
 
 <script>
-const answers = [1,1,1];
+const answers = [1,2,2,0,0];
+const resultBox = document.getElementById('quizResult');
+
 document.getElementById('quizBtn').onclick = () => {
-  let score = 0;
-  answers.forEach((a, i) => {
-    const c = document.querySelector('input[name="q' + i + '"]:checked');
-    if (c && +c.value === a) score++;
+  const blocks = document.querySelectorAll('.quiz .q');
+  let score = 0, answered = 0;
+  blocks.forEach((block, i) => {
+    if (block.querySelector('input:checked')) answered++;
   });
-  document.getElementById('quizResult').textContent =
-    'Skor kamu: ' + score + ' dari ' + answers.length + ' (nilai ' + Math.round(score / answers.length * 100) + ')';
+  if (answered < answers.length) {
+    resultBox.className = 'show warn';
+    resultBox.textContent = 'Jawab semua soal dulu ya. Baru ' + answered + ' dari ' + answers.length + ' soal yang dijawab.';
+    return;
+  }
+  blocks.forEach((block, i) => {
+    const labels = block.querySelectorAll('label');
+    const note = block.querySelector('.q-note');
+    const chosen = +block.querySelector('input:checked').value;
+    labels.forEach(l => l.classList.remove('benar', 'salah'));
+    labels[answers[i]].classList.add('benar');
+    if (chosen === answers[i]) {
+      score++;
+      note.textContent = 'Benar!';
+      note.className = 'q-note ok';
+    } else {
+      labels[chosen].classList.add('salah');
+      note.textContent = 'Kurang tepat. Jawaban yang benar ditandai hijau.';
+      note.className = 'q-note no';
+    }
+  });
+  const nilai = Math.round(score / answers.length * 100);
+  let pesan = 'Terus berlatih, kamu pasti bisa!';
+  if (nilai === 100) pesan = 'Luar biasa, semua jawabanmu benar!';
+  else if (nilai >= 70) pesan = 'Bagus! Pemahamanmu sudah baik.';
+  resultBox.className = 'show';
+  resultBox.innerHTML = 'Skor kamu: <strong>' + score + ' / ' + answers.length + '</strong> (nilai ' + nilai + ')<span>' + pesan + '</span>';
+};
+
+document.getElementById('quizReset').onclick = () => {
+  document.querySelectorAll('.quiz input:checked').forEach(r => r.checked = false);
+  document.querySelectorAll('.quiz label').forEach(l => l.classList.remove('benar', 'salah'));
+  document.querySelectorAll('.quiz .q-note').forEach(n => { n.textContent = ''; n.className = 'q-note'; });
+  resultBox.className = '';
+  document.getElementById('kuis').scrollIntoView({ behavior: 'smooth' });
 };
 </script>
 
-<style>
-  .quiz { max-width: 900px; margin: 32px auto; padding: 24px; border-radius: 14px; background: #f5f5f7; }
-  .quiz .q { margin-bottom: 18px; }
-  .quiz label { display: block; padding: 6px 0; cursor: pointer; }
-  .quiz button { padding: 12px 20px; border: 0; border-radius: 10px; background: #111; color: #fff; font-weight: 600; cursor: pointer; }
-  #quizResult { margin-top: 14px; font-weight: 700; }
-</style>
 <nav class="lesson-nav">
-  <span></span>
-      <a class="nav-btn" href="materi-trigonometri-koordinat.html">Trigonometri dan Sistem Koordinat →</a>
+        <a class="nav-btn next" href="materi-trigonometri-koordinat.html"><small>BERIKUTNYA →</small>Trigonometri dan Sistem Koordinat</a>
   </nav>
+</div>
 
-<style>
-  .lesson-nav { display: flex; justify-content: space-between; gap: 12px; margin: 32px auto; max-width: 900px; padding: 0 16px; }
-  .nav-btn { padding: 12px 18px; border-radius: 10px; background: #111; color: #fff; text-decoration: none; font-weight: 600; }
-  .nav-btn:hover { opacity: .85; }
-</style>
 <script>
 try {
   const done = JSON.parse(localStorage.getItem('mz_done') || '[]');
-  const slug = "barisan-deret";
+  const slug = "aplikasi-matematika";
   if (!done.includes(slug)) {
     done.push(slug);
     localStorage.setItem('mz_done', JSON.stringify(done));
   }
 } catch (e) {}
 </script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
+
 <footer class="site-footer" id="tentang">
   <div class="footer-inner">
     <div><a class="brand footer-brand" href="index.html"><span class="brand-mark">M</span><span>MATH<span>ZONE</span><small>UNIVERSITAS NIAS</small></span></a>
       <p>Belajar matematika, membangun pola pikir logis, dan menjelajahi teknologi.</p></div>
-    <div class="footer-meta"><strong>UNIVERSITAS NIAS</strong><span>Kelompok 1–5</span><span>Website Pembelajaran Matematika</span></div>
+    <div class="footer-meta"><strong>UNIVERSITAS NIAS</strong><span>Kelompok 1–6</span><span>Website Pembelajaran Matematika</span></div>
   </div>
   <div class="copyright">© 2026 MATHZONE • Universitas Nias. Dibuat untuk keperluan pembelajaran.</div>
 </footer>

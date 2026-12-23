@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="MATHZONE - Website pembelajaran matematika Universitas Nias, Kelompok 1–6.">
+  <title>Infografis | MATHZONE</title>
+  <link rel="stylesheet" href="assets/style.css?v=2">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>∑</text></svg>">
+</head>
+<body>
+<header class="site-header">
+  <div class="nav-wrap">
+    <a class="brand" href="index.html"><span class="brand-mark">M</span><span>MATH<span>ZONE</span><small>UNIVERSITAS NIAS</small></span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Buka menu" aria-expanded="false">☰</button>
+    <nav class="main-nav" id="mainNav" aria-label="Menu utama">
+      <a href="index.html">Beranda</a>
+      <div class="nav-group "><button type="button" class="nav-trigger" aria-expanded="false">Media Interaktif<span class="caret" aria-hidden="true"></span></button><div class="nav-sub"><a href="materi-barisan-deret.html">Kelompok 1</a><a href="materi-trigonometri-koordinat.html">Kelompok 2</a><a href="materi-matriks.html">Kelompok 3</a><a href="materi-logika-matematika.html">Kelompok 4</a><a href="materi-matematika-ti.html">Kelompok 5</a><a href="materi-aplikasi-matematika.html">Kelompok 6</a></div></div>      <div class="nav-group "><button type="button" class="nav-trigger" aria-expanded="false">Infografis<span class="caret" aria-hidden="true"></span></button><div class="nav-sub"><a href="infografis.html#materi-1">Materi 1</a><a href="infografis.html#materi-2">Materi 2</a><a href="infografis.html#materi-3">Materi 3</a><a href="infografis.html#materi-4">Materi 4</a><a href="infografis.html#materi-5">Materi 5</a><a href="infografis.html#materi-6">Materi 6</a><a href="infografis.html#materi-7">Materi 7</a><a href="infografis.html#materi-8">Materi 8</a><a href="infografis.html#materi-9">Materi 9</a><a href="infografis.html#materi-10">Materi 10</a><a href="infografis.html#materi-11">Materi 11</a><a href="infografis.html#materi-12">Materi 12</a><a href="infografis.html#materi-13">Materi 13</a><a href="infografis.html#materi-14">Materi 14</a></div></div>      <div class="nav-group nav-group-right"><button type="button" class="nav-trigger" aria-expanded="false">Video<span class="caret" aria-hidden="true"></span></button><div class="nav-sub"><a href="materi-matematika-ti.html#video">Video 1</a><a href="index.html#video">Video 2</a></div></div>      <a href="index.html#tentang">Profil</a>
+    </nav>
+  </div>
+</header>
+<script>
+(function () {
+  var groups = document.querySelectorAll('.nav-group');
+  function closeAll(except) {
+    groups.forEach(function (g) {
+      if (g !== except) {
+        g.classList.remove('open');
+        g.querySelector('.nav-trigger').setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
+  groups.forEach(function (g) {
+    var btn = g.querySelector('.nav-trigger');
+    btn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var open = g.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      closeAll(g);
+    });
+  });
+  document.addEventListener('click', function () { closeAll(null); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeAll(null); });
+})();
+</script><style>
+  .info-wrap { max-width: 860px; margin: 0 auto; padding: 52px 24px 96px; }
+  .info-card { margin: 0 0 32px; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); scroll-margin-top: 100px; }
+  .info-card figcaption { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px; font: 700 17px Manrope, sans-serif; color: var(--navy2); }
+  .info-card figcaption a { font: 700 12px 'DM Sans', sans-serif; color: var(--gold-deep); }
+  .info-card img { display: block; width: 100%; height: auto; border-radius: 8px; }
+  .info-empty { background: #faf8f2; border-left: 3px solid var(--gold); padding: 16px 18px; border-radius: 0 8px 8px 0; color: #4f5d72; font-size: 15px; }
+</style>
+<main>
+  <section class="topic-hero">
+    <div class="topic-hero-inner">
+      <a class="back-link" href="index.html">← Kembali ke halaman utama</a>
+      <span class="eyebrow">MATHZONE / INFOGRAFIS</span>
+      <h1>Infografis Materi</h1>
+      <p>Ringkasan visual setiap materi, dari Materi 1 sampai Materi 14.</p>
+    </div>
+  </section>
+  <div class="info-wrap">
+        <figure class="info-card" id="materi-1">
+      <figcaption>
+        <span>Materi 1</span>
+        <a href="assets/img/infografis/01.png" target="_blank" rel="noopener">Buka ukuran penuh</a>
+      </figcaption>
+      <img src="assets/img/infografis/01.png" alt="Infografis Materi 1" loading="lazy">
+    </figure>
+      <figure class="info-card" id="materi-2">
+      <figcaption>
+        <span>Materi 2</span>
+        <a href="assets/img/infografis/02.png" target="_blank" rel="noopener">Buka ukuran penuh</a>
+      </figcaption>
+      <img src="assets/img/infografis/02.png" alt="Infografis Materi 2" loading="lazy">
+    </figure>
+      <figure class="info-card" id="materi-3">
+      <figcaption>
+        <span>Materi 3</span>
+        <a href="assets/img/infografis/03.png" target="_blank" rel="noopener">Buka ukuran penuh</a>
+      </figcaption>
+      <img src="assets/img/infografis/03.png" alt="Infografis Materi 3" loading="lazy">
+    </figure>
+      <figure class="info-card" id="materi-4">
+      <figcaption>
+        <span>Materi 4</span>
+        <a href="assets/img/infografis/04.png" target="_blank" rel="noopener">Buka ukuran penuh</a>
+      </figcaption>
+      <img src="assets/img/infografis/04.png" alt="Infografis Materi 4" loading="lazy">
+    </figure>
+      <figure class="info-card" id="materi-5">
+      <figcaption>
+        <span>Materi 5</span>
+        <a href="assets/img/infografis/05.png" target="_blank" rel="noopener">Buka ukuran penuh</a>
+      </figcaption>
+      <img src="assets/img/infografis/05.png" alt="Infografis Materi 5" loading="lazy">
+    </figure>
+      <figure class="info-card" id="materi-6">
+      <figcaption>
+        <span>Materi 6</span>
+        <a href="assets/img/infografis/06.png" target="_blank" rel="noopener">Buka ukuran penuh</a>
+      </figcaption>
+      <img src="assets/img/infografis/06.png" alt="Infografis Materi 6" loading="lazy">
+    </figure>
+      <figure class="info-card" id="materi-7">
+      <figcaption>
+        <span>Materi 7</span>
+        <a href="assets/img/infografis/07.png" target="_blank" rel="noopener">Buka ukuran penuh</a>
+      </figcaption>
+      <img src="assets/img/infografis/07.png" alt="Infografis Materi 7" loading="lazy">
+    </figure>
+      <figure class="info-card" id="materi-8">
+      <figcaption>
+        <span>Materi 8</span>
+        <a href="assets/img/infografis/08.png" target="_blank" rel="noopener">Buka ukuran penuh</a>
+      </figcaption>
+      <img src="assets/img/infografis/08.png" alt="Infografis Materi 8" loading="lazy">
+    </figure>
+      <figure class="info-card" id="materi-9">
+      <figcaption>
+        <span>Materi 9</span>
+        <a href="assets/img/infografis/09.png" target="_blank" rel="noopener">Buka ukuran penuh</a>
+      </figcaption>
+      <img src="assets/img/infografis/09.png" alt="Infografis Materi 9" loading="lazy">
+    </figure>
+      <figure class="info-card" id="materi-10">
+      <figcaption>
+        <span>Materi 10</span>
+        <a href="assets/img/infografis/10.png" target="_blank" rel="noopener">Buka ukuran penuh</a>
+      </figcaption>
+      <img src="assets/img/infografis/10.png" alt="Infografis Materi 10" loading="lazy">
+    </figure>
+      <figure class="info-card" id="materi-11">
+      <figcaption>
+        <span>Materi 11</span>
+        <a href="assets/img/infografis/11.png" target="_blank" rel="noopener">Buka ukuran penuh</a>
+      </figcaption>
+      <img src="assets/img/infografis/11.png" alt="Infografis Materi 11" loading="lazy">
+    </figure>
+      <figure class="info-card" id="materi-12">
+      <figcaption>
+        <span>Materi 12</span>
+        <a href="assets/img/infografis/12.png" target="_blank" rel="noopener">Buka ukuran penuh</a>
+      </figcaption>
+      <img src="assets/img/infografis/12.png" alt="Infografis Materi 12" loading="lazy">
+    </figure>
+      <figure class="info-card" id="materi-13">
+      <figcaption>
+        <span>Materi 13</span>
+        <a href="assets/img/infografis/13.png" target="_blank" rel="noopener">Buka ukuran penuh</a>
+      </figcaption>
+      <img src="assets/img/infografis/13.png" alt="Infografis Materi 13" loading="lazy">
+    </figure>
+      <figure class="info-card" id="materi-14">
+      <figcaption>
+        <span>Materi 14</span>
+        <a href="assets/img/infografis/14.png" target="_blank" rel="noopener">Buka ukuran penuh</a>
+      </figcaption>
+      <img src="assets/img/infografis/14.png" alt="Infografis Materi 14" loading="lazy">
+    </figure>
+    </div>
+</main>
+<footer class="site-footer" id="tentang">
+  <div class="footer-inner">
+    <div><a class="brand footer-brand" href="index.html"><span class="brand-mark">M</span><span>MATH<span>ZONE</span><small>UNIVERSITAS NIAS</small></span></a>
+      <p>Belajar matematika, membangun pola pikir logis, dan menjelajahi teknologi.</p></div>
+    <div class="footer-meta"><strong>UNIVERSITAS NIAS</strong><span>Kelompok 1–6</span><span>Website Pembelajaran Matematika</span></div>
+  </div>
+  <div class="copyright">© 2026 MATHZONE • Universitas Nias. Dibuat untuk keperluan pembelajaran.</div>
+</footer>
+<script src="assets/script.js"></script>
+</body>
+</html>

@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="MATHZONE - Website pembelajaran matematika Universitas Nias, Kelompok 1–5.">
+  <meta name="description" content="MATHZONE - Website pembelajaran matematika Universitas Nias, Kelompok 1–6.">
   <title>Beranda | MATHZONE</title>
-  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/style.css?v=2">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>∑</text></svg>">
 </head>
 <body>
@@ -13,16 +13,39 @@
   <div class="nav-wrap">
     <a class="brand" href="index.html"><span class="brand-mark">M</span><span>MATH<span>ZONE</span><small>UNIVERSITAS NIAS</small></span></a>
     <button class="menu-toggle" id="menuToggle" aria-label="Buka menu" aria-expanded="false">☰</button>
-    <nav class="main-nav" id="mainNav">
+    <nav class="main-nav" id="mainNav" aria-label="Menu utama">
       <a href="index.html">Beranda</a>
-      <a href="index.html#materi">Materi</a>
-      <a href="index.html#tentang">Tentang</a>
+      <div class="nav-group "><button type="button" class="nav-trigger" aria-expanded="false">Media Interaktif<span class="caret" aria-hidden="true"></span></button><div class="nav-sub"><a href="materi-barisan-deret.html">Kelompok 1</a><a href="materi-trigonometri-koordinat.html">Kelompok 2</a><a href="materi-matriks.html">Kelompok 3</a><a href="materi-logika-matematika.html">Kelompok 4</a><a href="materi-matematika-ti.html">Kelompok 5</a><a href="materi-aplikasi-matematika.html">Kelompok 6</a></div></div>      <div class="nav-group "><button type="button" class="nav-trigger" aria-expanded="false">Infografis<span class="caret" aria-hidden="true"></span></button><div class="nav-sub"><a href="infografis.html#materi-1">Materi 1</a><a href="infografis.html#materi-2">Materi 2</a><a href="infografis.html#materi-3">Materi 3</a><a href="infografis.html#materi-4">Materi 4</a><a href="infografis.html#materi-5">Materi 5</a><a href="infografis.html#materi-6">Materi 6</a><a href="infografis.html#materi-7">Materi 7</a><a href="infografis.html#materi-8">Materi 8</a><a href="infografis.html#materi-9">Materi 9</a><a href="infografis.html#materi-10">Materi 10</a><a href="infografis.html#materi-11">Materi 11</a><a href="infografis.html#materi-12">Materi 12</a><a href="infografis.html#materi-13">Materi 13</a><a href="infografis.html#materi-14">Materi 14</a></div></div>      <div class="nav-group nav-group-right"><button type="button" class="nav-trigger" aria-expanded="false">Video<span class="caret" aria-hidden="true"></span></button><div class="nav-sub"><a href="materi-matematika-ti.html#video">Video 1</a><a href="index.html#video">Video 2</a></div></div>      <a href="index.html#tentang">Profil</a>
     </nav>
   </div>
-</header><main>
+</header>
+<script>
+(function () {
+  var groups = document.querySelectorAll('.nav-group');
+  function closeAll(except) {
+    groups.forEach(function (g) {
+      if (g !== except) {
+        g.classList.remove('open');
+        g.querySelector('.nav-trigger').setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
+  groups.forEach(function (g) {
+    var btn = g.querySelector('.nav-trigger');
+    btn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var open = g.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      closeAll(g);
+    });
+  });
+  document.addEventListener('click', function () { closeAll(null); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeAll(null); });
+})();
+</script><main>
   <section class="hero">
     <div class="hero-content">
-      <span class="eyebrow">UNIVERSITAS NIAS • KELOMPOK 1–5</span>
+      <span class="eyebrow">UNIVERSITAS NIAS • KELOMPOK 1–6</span>
       <h1>Explore the World<br><span>of Mathematics.</span></h1>
       <p>Ruang belajar digital untuk mengenal matematika, memahami konsep, dan melihat penerapannya dalam kehidupan serta teknologi informasi.</p>
       <a class="btn btn-gold" href="#materi">Jelajahi Materi <span aria-hidden="true">→</span></a>
@@ -82,6 +105,13 @@
       <div><span class="eyebrow dark-eyebrow">PILIH TOPIK</span><h2>Jelajahi Materi</h2></div>
       <span class="section-note">6 halaman pembelajaran</span>
     </div>
+
+    <div class="progress-box">
+      <h3>Progres Belajar</h3>
+      <p id="progressText"></p>
+      <div class="bar"><div id="progressFill"></div></div>
+    </div>
+
     <div class="material-grid">
               <a class="material-card" href="materi-barisan-deret.html">
           <div class="card-top"><span class="card-number">01</span><span class="card-icon">∑</span></div>
@@ -121,17 +151,17 @@
         </a>
           </div>
   </section>
-
+<section class="section-wrap" id="video">
+    <h2>Video 2</h2>
+    <iframe src="https://www.youtube.com/embed/JB9EjGIy7I0"
+      title="Video 2" style="width:100%; aspect-ratio:16/9; border:0; border-radius:14px;"
+      allowfullscreen></iframe>
+  </section>
   <section class="quote-band">
     <p>“Matematika bukan hanya tentang angka, tetapi juga tentang cara berpikir logis dan menemukan solusi.”</p>
     <span>— MATHZONE</span>
   </section>
 </main>
-<section class="progress-box">
-  <h2>Progres Belajar</h2>
-  <p id="progressText"></p>
-  <div class="bar"><div id="progressFill"></div></div>
-</section>
 
 <script>
 (function () {
@@ -146,15 +176,32 @@
 </script>
 
 <style>
-  .progress-box { max-width: 900px; margin: 32px auto; padding: 24px; border-radius: 14px; background: #f5f5f7; }
-  .progress-box .bar { height: 12px; border-radius: 999px; background: #ddd; overflow: hidden; }
-  #progressFill { height: 100%; width: 0; background: #2563eb; transition: width .6s; }
+  html { scroll-behavior: smooth; }
+
+  .progress-box { margin: 0 0 28px; padding: 20px 24px; border-radius: 14px;
+    background: #0b1440; color: #fff; border: 1px solid #e3bd8f; }
+  .progress-box h3 { margin: 0 0 4px; color: #e3bd8f; }
+  .progress-box p { margin: 0 0 12px; color: #fff; }
+  .progress-box .bar { height: 10px; border-radius: 99px; background: #26336b; overflow: hidden; }
+  #progressFill { height: 100%; width: 0; background: #e3bd8f; transition: width .6s; }
+
+  .material-card { transition: translate .25s, box-shadow .25s; }
+  .material-card:hover { translate: 0 -6px; box-shadow: 0 12px 28px rgba(11,20,64,.18); }
+
+  .math-symbol { animation: melayang 4s ease-in-out infinite alternate; }
+  .pi, .root { animation-delay: -2s; }
+  @keyframes melayang { to { translate: 0 -12px; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .math-symbol { animation: none; }
+  }
 </style>
 <footer class="site-footer" id="tentang">
   <div class="footer-inner">
     <div><a class="brand footer-brand" href="index.html"><span class="brand-mark">M</span><span>MATH<span>ZONE</span><small>UNIVERSITAS NIAS</small></span></a>
       <p>Belajar matematika, membangun pola pikir logis, dan menjelajahi teknologi.</p></div>
-    <div class="footer-meta"><strong>UNIVERSITAS NIAS</strong><span>Kelompok 1–5</span><span>Website Pembelajaran Matematika</span></div>
+    <div class="footer-meta"><strong>UNIVERSITAS NIAS</strong><span>Kelompok 1–6</span><span>Website Pembelajaran Matematika</span></div>
   </div>
   <div class="copyright">© 2026 MATHZONE • Universitas Nias. Dibuat untuk keperluan pembelajaran.</div>
 </footer>
